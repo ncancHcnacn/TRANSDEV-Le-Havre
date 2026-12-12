@@ -1,0 +1,13 @@
+# Contexte de l'image : seulement Cargo.*, src/, static/ et entrypoint.sh servent.
+.git/
+ressources/
+target/
+mobile/
+data/
+backups/
+tests/
+docs/
+scripts/
+turn/
+proxy/
+.env

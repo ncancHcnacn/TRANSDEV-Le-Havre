@@ -1,0 +1,59 @@
+/* Charte Transdev et modes d'affichage (jour / nuit / daltonien, taille du texte). */
+
+/* Charte Transdev : rouge #FF0000, noir #1E1E1E, blanc, Verdana, angles droits.
+   Texte sur rouge ou rouge sur blanc : #E00000 (contraste 5:1, norme WCAG AA ;
+   #FF0000 = 4:1, insuffisant). #FF0000 reste pour bordures et decors. */
+/* ---------- Accessibilite : palettes (jour / nuit / daltonien) et taille du
+   texte. Reglages poses sur <html> par js/a11y-boot.js avant l'affichage :
+   data-theme="dark", data-cb="1" (daltonien), data-fs="1|2" (texte agrandi). */
+:root {
+  color-scheme: light;
+  --bg: #F3F3F3; --surface: #fff; --soft: #F3F3F3; --line: #D6D6D6; --inverse: #1E1E1E;
+  --ink: #1E1E1E; --muted: #5A5A5A; --accent-ink: #920024; --blue-ink: #0077A3;
+  --ok: #1E7A34; --ok-2: #4CAF50; --warn: #B25B00; --warn-2: #F39C12;
+  --ok-soft: #E6F3E9; --warn-soft: #FFF4D6; --info-soft: #EEF7FB; --info-bar: #BFE3EF; --bad-soft: #FFF0F0;
+  --red-ink: #E00000; --teal-ink: #1F7A82;
+  /* Fonds de statut portant du texte blanc. */
+  --ok-fill: var(--ok); --warn-fill: var(--warn);
+}
+/* Daltonien (palette Okabe-Ito) : le vert « reussi » devient bleu, l'orange
+   reste orange : rouge / orange / bleu restent distincts pour toutes les
+   formes courantes de daltonisme (rouge-vert surtout). */
+html[data-cb="1"] { --ok: #0067A5; --ok-2: #56B4E9; --warn: #A65E00; --warn-2: #E69F00; --ok-soft: #E3F0F9; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121214; --surface: #1F1F23; --soft: #2A2A2F; --line: #45454D; --inverse: #3A3A42;
+  --ink: #ECECEC; --muted: #B4B4BB; --accent-ink: #FF8FA3; --blue-ink: #6CC4EC;
+  --ok: #5BC877; --ok-2: #2E8B45; --warn: #F0A040; --warn-2: #C77700;
+  --ok-soft: #17331F; --warn-soft: #3A2C10; --info-soft: #15303D; --info-bar: #1F5670; --bad-soft: #3A1A20;
+  --red-ink: #FF7070; --teal-ink: #5CC6CF; --ok-fill: #1E7A34; --warn-fill: #9A4E00;
+}
+html[data-theme="dark"][data-cb="1"] { --ok: #56B4E9; --ok-2: #0072B2; --warn: #E69F00; --warn-2: #B36B00; --ok-soft: #13304A; --ok-fill: #0067A5; --warn-fill: #9A4E00; }
+html[data-theme="dark"] body { background: #000; }
+/* Couleurs de rubrique en texte sur fond sombre : versions claires lisibles. */
+html[data-theme="dark"] .card.s2 { --c: #6CC4EC; }
+html[data-theme="dark"] .card.s3 { --c: #B79CE0; }
+html[data-theme="dark"] .card.s4 { --c: #FF8FA3; }
+html[data-theme="dark"] .card.s1 { --c: #FF5A5A; }
+html[data-theme="dark"] img.thumb, html[data-theme="dark"] .hero { filter: brightness(.9); }
+/* Taille du texte : toute l'interface est agrandie (les tailles sont en px). */
+html[data-fs="1"] body { zoom: 1.15; }
+html[data-fs="2"] body { zoom: 1.3; }
+
+* { box-sizing: border-box; }
+/* Charte : Verdana et angles droits aussi sur les champs et boutons (les
+   navigateurs, iOS surtout, arrondissent et changent la police par defaut). */
+button, input, select, textarea { font-family: inherit; border-radius: 0; }
+body {
+  margin: 0; font-family: Verdana, sans-serif; background: var(--inverse);
+  display: flex; justify-content: center; color: var(--ink);
+}
+.phone { width: 100%; max-width: 480px; min-height: 100vh; background: var(--bg); }
+.topbar {
+  background: #E00000; color: #fff; padding: 16px;
+  display: flex; gap: 10px; align-items: center; font-size: 15px;
+}
+.logo { height: 30px; flex: none; }
+.logo-text { font-weight: bold; font-size: 16px; }
+.stop-note { background: var(--inverse); color: #fff; margin: 0; padding: 8px 16px; font-size: 12px; }
+main { padding: 12px 12px 24px; }

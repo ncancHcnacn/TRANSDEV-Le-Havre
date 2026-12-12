@@ -1,0 +1,94 @@
+/* Hydratation et Mon suivi : scenes, « J'ai bu », petite vue flottante. */
+
+/* Hydratation */
+.throw img.round { }
+/* Mon suivi : theme qui reflete eau, sommeil, stress */
+.hydro-today { margin: 0 0 12px; font-weight: bold; }
+.sv-hero { position: relative; background: var(--surface); margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+/* Animation « J'ai bu » : gouttes qui tombent sur la scene + message. */
+.sv-fx { position: absolute; left: 0; right: 0; top: 0; height: 0; pointer-events: none; }
+.sv-fx i { position: absolute; top: 0; left: 50%; width: 14px; height: 20px; background: #44B4BC; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; opacity: 0; animation: sv-drop 1s ease-in forwards; }
+.sv-fx i:nth-child(1) { margin-left: -34px; animation-delay: .5s; }
+.sv-fx i:nth-child(2) { margin-left: -6px; animation-delay: .75s; }
+.sv-fx i:nth-child(3) { margin-left: 22px; animation-delay: 1s; }
+.sv-fx b { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); background: #1F7A82; color: #fff; padding: 6px 12px; font-size: 15px; white-space: nowrap; opacity: 0; animation: sv-pop 2.1s ease-out .5s forwards; }
+@keyframes sv-drop { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(150px); } }
+@keyframes sv-pop { 0% { opacity: 0; transform: translate(-50%, 10px); } 20% { opacity: 1; transform: translate(-50%, 0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -12px); } }
+/* « J'ai bu » : petite vue flottante du personnage qui evolue */
+.sv-peek { position: fixed; left: 50%; bottom: 20px; z-index: 40; width: min(240px, 66vw); background: var(--surface); border: 2px solid var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.25); transform: translate(-50%, 24px); opacity: 0; transition: transform .25s ease-out, opacity .25s ease-out; pointer-events: none; }
+.sv-peek.on { transform: translate(-50%, 0); opacity: 1; }
+.sv-peek-scene { position: relative; }
+.sv-peek-scene svg { display: block; width: 100%; height: auto; }
+.sv-peek .sv-fx i { width: 9px; height: 13px; }
+.sv-peek .sv-fx i:nth-child(1) { margin-left: -22px; }
+.sv-peek .sv-fx i:nth-child(3) { margin-left: 14px; }
+.sv-peek b { display: block; text-align: center; background: #1F7A82; color: #fff; padding: 6px 8px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .sv-peek { transition: none; } }
+.sv-howto { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.sv-scene svg { display: block; width: 100%; height: auto; }
+.sv-card { padding: 16px; display: grid; gap: 14px; }
+.sv-msg { margin: 0; font-size: 18px; font-weight: bold; line-height: 1.35; }
+.sv-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sv-tile { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 10px 10px 14px; background: var(--soft); overflow: hidden; }
+.sv-tile small { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.sv-tile b { font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; }
+.sv-tile i { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; }
+.sv-ok { background: var(--ok-fill); } .sv-mid { background: var(--warn-2); } .sv-bad { background: #E00000; } .sv-none { background: var(--line); }
+.sv-bilan { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sv-bilan p { margin: 0; font-size: 13px; color: var(--muted); }
+.sv-bilan button { width: 100%; margin: 0; padding: 12px 14px; }
+.sv-change { display: flex; justify-content: space-between; width: 100%; padding: 12px 16px; font: inherit; font-size: 14px; background: var(--inverse); color: #fff; border: 0; cursor: pointer; }
+.sv-change span:last-child { color: #FF8A8A; font-weight: bold; }
+.sv-gourdes { display: flex; justify-content: center; gap: 28px; margin: 4px 0 12px; }
+.sv-gourdes figure { margin: 0; width: min(36%, 120px); text-align: center; }
+.sv-gourdes svg { display: block; width: 100%; height: auto; }
+.sv-gourdes figcaption { margin-top: 4px; font-size: 13px; font-weight: bold; color: var(--muted); display: flex; flex-direction: column; align-items: center; }
+.sv-gourdes figcaption b { font-size: 18px; color: var(--teal-ink); }
+.sv-wave { animation: sv-wave 2.4s ease-in-out infinite alternate; }
+@keyframes sv-wave { to { transform: translateX(-26px); } }
+.sv-big { margin: 0 0 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.sv-big b { font-size: 40px; line-height: 1; color: var(--teal-ink); }
+.sv-big span { color: var(--muted); }
+.sv-eau-msg { margin: 0 0 12px; font-size: 14px; line-height: 1.4; text-align: center; }
+.sv-eau-btns .primary { flex: 2; }
+.sv-eau-btns .ghost { flex: 1; }
+.sv-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+.sv-day { display: grid; gap: 4px; }
+.sv-day small { font-size: 10px; color: var(--teal-ink); font-weight: bold; min-height: 15px; }
+.sv-col { position: relative; height: 70px; background: var(--info-soft); }
+.sv-col i { position: absolute; left: 0; right: 0; bottom: 0; background: #36A5AC; }
+.sv-legend .sv-water-k { background: #36A5AC; }
+.sv-day span { font-size: 10px; padding: 3px 0; color: #fff; font-weight: bold; white-space: nowrap; }
+.sv-day span.sv-none { color: var(--muted); background: var(--soft); }
+.sv-day b { font-size: 11px; font-weight: normal; color: var(--muted); }
+.sv-day.today b { color: var(--red-ink); font-weight: bold; }
+.sv-legend { margin: 12px 0 0; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.sv-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.sv-legend i { display: inline-block; width: 10px; height: 10px; }
+.sv-themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+.sv-th { padding: 0; font: inherit; font-size: 13px; font-weight: bold; background: var(--surface); color: var(--ink); border: 2px solid var(--line); cursor: pointer; }
+.sv-th svg { display: block; width: 100%; height: auto; }
+.sv-th span { display: block; padding: 6px 4px; }
+.sv-th[aria-pressed="true"] { border-color: #FF0000; }
+.sv-th[aria-pressed="true"] span { background: #E00000; color: #fff; }
+/* Animations des scenes */
+.th-sway { animation: th-sway 4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.th-sun { animation: th-pulse 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.th-bolt { animation: th-flash 2.4s steps(1) infinite; }
+.th-z { animation: th-float 3s ease-in-out infinite; }
+.th-fan { animation: th-jump .8s ease-in-out infinite alternate; }
+.th-fan:nth-child(3n) { animation-delay: .3s; }
+.th-run { animation: th-jump .5s ease-in-out infinite alternate; }
+.th-ball { animation: th-jump .5s ease-in-out infinite alternate-reverse; }
+.th-bounce { animation: th-jump .9s ease-in-out infinite alternate; }
+.th-shake { animation: th-shake .25s linear infinite; }
+.th-droop { animation: th-droop 3s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.th-sparkle { animation: th-pulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes th-sway { 50% { transform: rotate(4deg); } }
+@keyframes th-pulse { 50% { transform: scale(1.12); } }
+@keyframes th-flash { 0%, 100% { opacity: 0; } 10%, 16% { opacity: 1; } }
+@keyframes th-float { 50% { transform: translateY(-5px); } }
+@keyframes th-jump { to { transform: translateY(-5px); } }
+@keyframes th-shake { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+@keyframes th-droop { 50% { transform: scaleY(.95); } }
+@media (prefers-reduced-motion: reduce) { .th * , .th { animation: none !important; } }

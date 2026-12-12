@@ -1,0 +1,63 @@
+<!-- Accueil : actus (liste, article), suggestions, podiums.
+     Insere dans index.html au demarrage par js/boot.js. -->
+  <!-- VUE ACCUEIL -->
+  <main id="view-home">
+
+    <nav class="actions" aria-label="Accès rapides">
+      <button class="action" data-go="tickets"><i class="pi pi-ticket" aria-hidden="true"></i><span class="txt">Tickets</span></button>
+      <button class="action" data-go="sante"><i class="pi pi-sante" aria-hidden="true"></i><span class="txt">Santé</span></button>
+      <button class="action" data-go="manuel"><i class="pi pi-manuel" aria-hidden="true"></i><span class="txt">Manuel</span></button>
+      <button class="action" data-go="contacts"><i class="pi pi-contacts" aria-hidden="true"></i><span class="txt">Contacts</span></button>
+    </nav>
+    <p class="soon" id="soon" role="status"></p>
+    <button class="talk sugg-entry" data-go="suggest"><i class="pi pi-ampoule talk-ico" aria-hidden="true"></i><span class="ctxt"><small>100 % anonyme</small><strong>Boîte à suggestions</strong><span>Une idée, un souci ? Dites-le sans donner votre nom.</span></span><span class="chev">›</span></button>
+  </main>
+
+  <!-- VUE LISTE BANNIERES -->
+  <main id="view-list" hidden>
+    <div class="bar">
+      <button class="back" data-go="home">‹ Accueil</button>
+      <h1>Toutes les infos</h1>
+    </div>
+    <input id="news-q" class="searchbar" type="search" placeholder="Rechercher une actu…" autocomplete="off" aria-label="Rechercher une actu">
+    <div id="news-tags" class="n-chips" role="toolbar" aria-label="Filtrer par rubrique"></div>
+    <div class="cards" id="cards"></div>
+    <p id="news-empty" class="hint" hidden>Aucune actu ne correspond.</p>
+  </main>
+
+  <!-- VUE DETAIL -->
+  <main id="view-detail" hidden>
+    <div class="bar">
+      <button class="back" data-go="list">‹ Infos</button>
+      <h1 id="detail-tag">Info</h1>
+    </div>
+    <article class="detail" id="detail"></article>
+    <section class="panel poll" id="poll" hidden></section>
+  </main>
+
+  <!-- VUE BOITE A SUGGESTIONS -->
+  <main id="view-suggest" hidden>
+    <div class="bar">
+      <button class="back" data-go="home">‹ Accueil</button>
+      <h1>Boîte à suggestions</h1>
+    </div>
+    <section class="panel">
+      <p><strong>Votre nom n'est jamais enregistré.</strong> Seul le texte et le jour du dépôt sont transmis à l'encadrement.</p>
+      <textarea id="sg-text" placeholder="Votre idée, remarque ou difficulté…" maxlength="1000"></textarea>
+      <p class="hint" id="sg-count">0 / 1000</p>
+      <div class="row"><button id="sg-send" class="primary">Envoyer anonymement</button></div>
+      <p class="err" id="sg-err" role="alert"></p>
+    </section>
+  </main>
+
+  <!-- VUE PODIUMS -->
+  <main id="view-tops" hidden>
+    <div class="bar">
+      <button class="back" data-go="sante">‹ Santé</button>
+      <h1>Podiums</h1>
+    </div>
+    <h2>Vidéos les plus likées</h2>
+    <div id="tops-videos" class="tgrid"></div>
+    <h2>Photos les plus likées</h2>
+    <div id="tops-photos" class="tgrid"></div>
+  </main>

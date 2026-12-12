@@ -1,0 +1,153 @@
+<!-- Sante : menu, respiration, eveil musculaire, hydratation et suivi, bilan.
+     Insere dans index.html au demarrage par js/boot.js. -->
+  <!-- VUE SANTE -->
+  <main id="view-sante" class="sante-tiles" hidden>
+    <div class="bar">
+      <button class="back" data-go="home">‹ Accueil</button>
+      <h1>Santé</h1>
+    </div>
+    <div id="goals-box" class="goals"></div>
+    <div class="tiles">
+      <button class="tile t-red" data-go="seance"><i class="pi pi-soleil" aria-hidden="true"></i><span class="ttxt"><strong>Éveil musculaire</strong><small>2, 4 ou 6 min · mains libres</small></span></button>
+      <button class="tile t-blue" data-go="hydro"><i class="pi pi-sante" aria-hidden="true"></i><span class="ttxt"><strong>Mon suivi</strong><small>Eau · sommeil · stress</small></span></button>
+      <button class="tile t-violet" data-go="quiz"><i class="pi pi-smiley" aria-hidden="true"></i><span class="ttxt"><strong>Comment ça va ?</strong><small id="quiz-last">1 minute pour faire le point</small></span></button>
+      <button class="tile t-teal" data-go="souffle"><i class="pi pi-nuage" aria-hidden="true"></i><span class="ttxt"><strong>Respiration</strong><small>2 min · à l'arrêt</small></span></button>
+      <button class="tile t-bordeaux" data-go="tops"><i class="pi pi-cible" aria-hidden="true"></i><span class="ttxt"><strong>Podiums</strong><small>Les 3 plus aimés</small></span></button>
+      <button class="tile t-white" data-go="urgences"><i class="pi pi-medical" aria-hidden="true"></i><span class="ttxt"><strong>Guide d'urgence</strong><small>Que faire, qui appeler</small></span></button>
+    </div>
+    <button class="talk" data-go="chat"><i class="pi pi-bulle talk-pi" aria-hidden="true"></i><span class="ctxt"><small>Infirmière · Prévention · Manager de proximité</small><strong>Parler à un professionnel</strong><span>Échange confidentiel, chiffré de bout en bout.</span></span><span class="chev">›</span></button>
+  </main>
+
+  <!-- VUE RESPIRATION -->
+  <main id="view-souffle" hidden>
+    <div class="bar">
+      <button class="back" data-go="sante">‹ Santé</button>
+      <h1>Respiration</h1>
+    </div>
+    <div id="sf-stage" class="sf-stage">
+      <p id="sf-phase" class="sf-phase" aria-live="polite">Respirez avec la plume</p>
+      <div class="sf-sky" id="sf-sky">
+        <div id="sf-frame" class="sf-float">
+          <span id="sf-halo" class="sf-halo"></span>
+          <img id="sf-plume" class="sf-plume" src="img/plume.svg" alt="">
+        </div>
+      </div>
+      <p id="sf-help" class="sf-help">Inspirez quand la plume monte, expirez quand elle descend. 2 minutes.</p>
+      <button id="sf-go" class="sf-go">Commencer</button>
+      <div class="sf-prog"><i id="sf-prog"></i></div>
+    </div>
+    <p class="hint">À faire à l'arrêt uniquement, jamais en conduite.</p>
+  </main>
+
+  <!-- VUE SEANCE EVEIL -->
+  <main id="view-seance" hidden>
+    <div class="bar">
+      <button class="back" data-go="sante">‹ Santé</button>
+      <h1>Éveil musculaire</h1>
+    </div>
+    <div id="seance-setup" class="panel">
+      <h2>Éveil musculaire</h2>
+      <p>Choisissez un programme, une radio, posez le téléphone.</p>
+      <h2>Programme</h2>
+      <div class="radios">
+        <label class="radio"><input type="radio" name="prog" value="express"><span>Express — 2 min</span></label>
+        <label class="radio"><input type="radio" name="prog" value="standard" checked><span>Standard — 4 min</span></label>
+        <label class="radio"><input type="radio" name="prog" value="complet"><span>Complet — 6 min</span></label>
+      </div>
+      <h2><i class="pi pi-musique" aria-hidden="true"></i>Les plus écoutées <small id="radio-top-src"></small></h2>
+      <div id="radio-top" class="radios"></div>
+      <h2>Populaires</h2>
+      <div class="radios">
+        <label class="radio"><input type="radio" name="radio" value="fip" checked><span>FIP</span></label>
+        <label class="radio"><input type="radio" name="radio" value="inter"><span>France Inter</span></label>
+        <label class="radio"><input type="radio" name="radio" value="info"><span>France Info</span></label>
+        <label class="radio"><input type="radio" name="radio" value="musique"><span>France Musique</span></label>
+        <label class="radio"><input type="radio" name="radio" value="off"><span>Sans radio</span></label>
+      </div>
+      <input id="radio-search" type="text" inputmode="search" placeholder="Autre radio… (ex. jazz, sport)">
+      <div id="radio-results" class="radios"></div>
+      <div class="row"><button id="seance-start" class="primary">Démarrer</button></div>
+    </div>
+    <div id="seance-player" class="player s1 wm" hidden>
+      <video id="p-video" muted loop playsinline hidden></video>
+      <div class="p-top"><span id="p-count">Exercice 1/6</span><span><button id="seance-like" class="ghost small" hidden>J'aime</button> <button class="ghost small" data-skip hidden>Passer ›</button> <button id="seance-quit" class="ghost small">Quitter</button></span></div>
+      <div class="p-mid"><div id="p-timer">40</div></div>
+      <div class="p-bottom">
+        <h2 id="p-name">Cou</h2>
+        <p id="p-hint"></p>
+        <p id="p-novideo" class="hint" hidden>Pas de démo : ajoutez une vidéo via Administration › Vidéos.</p>
+        <div class="pbar"><i id="p-bar"></i></div>
+        <p class="hint">Touchez l'écran pour pause / reprise.</p>
+      </div>
+      <div id="p-paused" class="overlay" hidden><strong>Pause</strong><span>Touchez pour reprendre</span><button class="ghost small" data-quit>Quitter</button></div>
+      <div id="p-next" class="overlay rest" hidden>
+        <span class="rest-kicker">PAUSE</span>
+        <div id="p-next-count" class="rest-count">5</div>
+        <div class="rest-next"><small>Suivant</small><strong id="p-next-name"></strong><span id="p-next-hint"></span></div>
+        <div id="p-dots" class="rest-dots"></div>
+        <span><button class="ghost small" data-skip hidden>Passer ›</button> <button class="ghost small" data-quit>Quitter</button></span>
+      </div>
+      <div id="p-end" class="overlay" hidden><strong>Bravo !</strong><span>Éveil terminé — bonne prise de service.</span><div class="row"><button id="p-retry" class="primary">Recommencer</button><button id="p-back" class="ghost">Santé</button></div></div>
+    </div>
+  </main>
+
+  <!-- VUE HYDRATATION -->
+  <main id="view-hydro" hidden>
+    <div class="bar">
+      <button class="back" data-go="sante">‹ Santé</button>
+      <h1>Mon suivi</h1>
+    </div>
+    <section class="sv-hero">
+      <div id="sv-scene" class="sv-scene"></div>
+      <div class="sv-card">
+        <p id="sv-msg" class="sv-msg" aria-live="polite"></p>
+        <button id="sv-act-souffle" class="primary" hidden>Faire l'exercice de respiration ›</button>
+        <div class="sv-tiles">
+          <div class="sv-tile"><small>Eau</small><b id="sv-t-eau"></b><i id="sv-l-eau"></i></div>
+          <div class="sv-tile"><small>Sommeil</small><b id="sv-t-som"></b><i id="sv-l-som"></i></div>
+          <div class="sv-tile"><small>Stress</small><b id="sv-t-str"></b><i id="sv-l-str"></i></div>
+        </div>
+        <div id="sv-bilan" class="sv-bilan"><p id="sv-bilan-t"></p><button id="sv-bilan-go" class="ghost">Faire le bilan</button></div>
+      </div>
+      <button id="sv-change" class="sv-change"><span>Thème : <b id="sv-theme-name"></b></span><span>Changer ›</span></button>
+    </section>
+    <section class="panel sv-water">
+      <h2>Mes 2 gourdes du jour</h2>
+      <div id="sv-gourde" class="sv-gourdes" role="img"></div>
+      <p class="sv-big"><b id="sv-eau-n">0 %</b><span>de l'objectif du jour (2 gourdes)</span></p>
+      <p id="sv-eau-msg" class="sv-eau-msg"></p>
+      <div class="row sv-eau-btns"><button id="sv-eau-plus" class="primary">J'ai bu</button><button id="sv-eau-minus" class="ghost">Annuler</button></div>
+      <p id="sv-next" class="hint"></p>
+    </section>
+    <!-- « J'ai bu » : petite vue du personnage qui evolue, sans quitter les gourdes. -->
+    <section class="panel">
+      <h2>Mes 7 derniers jours</h2>
+      <div id="sv-week" class="sv-week"></div>
+      <p class="sv-legend"><span><i class="sv-water-k"></i>Gourdes</span><span><i class="sv-ok"></i>Bien</span><span><i class="sv-mid"></i>Moyen</span><span><i class="sv-bad"></i>À surveiller</span><span><i class="sv-none"></i>Pas de bilan</span></p>
+      <p class="hint">Pastilles : nuit (en haut) et stress (en bas), d'après le bilan « Comment ça va ? ».</p>
+    </section>
+    <section class="panel">
+      <h2>Mon thème</h2>
+      <p>Il évolue avec ce que vous buvez et votre bilan du jour.</p>
+      <div id="sv-themes" class="sv-themes"></div>
+      <p class="hint">Ces informations restent sur votre téléphone : personne d'autre ne les voit.</p>
+    </section>
+    <section class="panel" id="sv-photos">
+      <h2>Votre photo dans les rappels ?</h2>
+      <p>Les rappels « Pensez à boire » affichent des photos de boissons prises par les collègues. Pour proposer la vôtre :</p>
+      <ol class="sv-howto">
+        <li>Prenez en photo votre gourde ou votre boisson (sans personne ni plaque, ni écran de bord).</li>
+        <li>Envoyez-la à votre manager de proximité ou à l'administration.</li>
+        <li>Elle l'ajoute depuis <b>Administration › Photos des rappels</b> : votre photo apparaîtra dans les rappels de tout le réseau.</li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- VUE BILAN "COMMENT CA VA ?" -->
+  <main id="view-quiz" hidden>
+    <div class="bar">
+      <button class="back" data-go="sante">‹ Santé</button>
+      <h1>Comment ça va ?</h1>
+    </div>
+    <section class="panel" id="quiz-body"></section>
+  </main>

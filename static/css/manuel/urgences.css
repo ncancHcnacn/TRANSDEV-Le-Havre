@@ -1,0 +1,23 @@
+/* Urgences, guide d'urgence, numeros internes. */
+
+/* Urgences */
+.cards a.card { text-decoration: none; }
+.cards a.card strong { font-size: 26px; }
+/* Guide d'urgence */
+.urg-intro { font-size: 15px; margin: 0 0 10px; }
+.urg { background: var(--surface); border-left: 6px solid var(--c); padding: 12px 14px; margin-bottom: 12px; }
+.urg.s1 { --c: #E00000; } .urg.s2 { --c: #0077A3; } .urg.s3 { --c: #392150; } .urg.s4 { --c: #920024; } .urg.s5 { --c: var(--ok-fill); } .urg.s6 { --c: var(--warn-fill); }
+.urg h2 { margin: 0 0 6px; font-size: 17px; }
+.urg p { margin: 0 0 8px; font-size: 14px; line-height: 1.4; }
+.calls { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
+.callbtn { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--c, #E00000); color: #fff; text-decoration: none; border: 0; text-align: left; font-family: inherit; cursor: pointer; }
+.callbtn strong { font-size: 22px; } .callbtn span { font-size: 12px; }
+.calls-all .callbtn { --c: #1E1E1E; }
+.urg .callbtn { background: var(--c); }
+/* Numeros internes (PCC, CAPA) */
+.pcc-link { color: inherit; font-weight: bold; text-decoration: underline; white-space: nowrap; }
+.urg-pcc { --c: #E00000; border: 3px solid #FF0000; border-left-width: 6px; }
+.urg-pcc h2 { color: var(--red-ink) !important; font-size: 19px; }
+.urg-pcc .callbtn { width: 100%; }
+.urg-pcc .callbtn strong { font-size: 26px; }
+#view-urgences:not([hidden]) .urg-pcc { grid-column: 1 / -1; }

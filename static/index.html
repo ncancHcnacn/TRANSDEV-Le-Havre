@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FF0000">
+<title>Mon Espace — Transdev Le Havre</title>
+<meta name="description" content="Santé, sécurité et infos pratiques du personnel — fonctionne hors ligne.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mon Espace">
+<script src="js/core/a11y-boot.js"></script>
+<link rel="stylesheet" href="css/base/charte.css">
+<link rel="stylesheet" href="css/base/composants.css">
+<link rel="stylesheet" href="css/base/pictos.css">
+<link rel="stylesheet" href="css/base/cartes-entete.css">
+<link rel="stylesheet" href="css/accueil/actus.css">
+<link rel="stylesheet" href="css/accueil/popups.css">
+<link rel="stylesheet" href="css/sante/menu.css">
+<link rel="stylesheet" href="css/sante/eveil.css">
+<link rel="stylesheet" href="css/sante/objectifs-bilan.css">
+<link rel="stylesheet" href="css/sante/souffle.css">
+<link rel="stylesheet" href="css/sante/suivi.css">
+<link rel="stylesheet" href="css/messagerie/chat.css">
+<link rel="stylesheet" href="css/messagerie/appel.css">
+<link rel="stylesheet" href="css/manuel/guides.css">
+<link rel="stylesheet" href="css/manuel/urgences.css">
+<link rel="stylesheet" href="css/manuel/signalements.css">
+<link rel="stylesheet" href="css/compte.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/responsive/telephone.css">
+<link rel="stylesheet" href="css/responsive/pc.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<div class="phone">
+  <!-- En-tete fixe : reste visible au defilement, avec le rappel "a l'arret" -->
+  <div class="masthead">
+  <header class="topbar">
+    <button class="home-link" id="home-link" aria-label="Retour au menu principal"><img class="logo" src="img/logo-white.png" alt="Transdev Le Havre"><span class="logo-text">Mon Espace</span></button>
+    <span class="top-right"><span id="user-chip" class="chip" hidden></span><button id="notif-btn" class="logout notif-btn" hidden aria-label="Notifications" aria-haspopup="true" aria-expanded="false"><i class="pi pi-cloche" aria-hidden="true"></i><span id="notif-count" class="notif-count" hidden>0</span></button><button id="logout-btn" class="logout" hidden title="Paramètres" aria-label="Paramètres et compte"><i class="pi pi-admin" aria-hidden="true"></i></button></span>
+  </header>
+  <div id="notif-panel" class="notif-panel" role="dialog" aria-label="Notifications" hidden>
+    <div class="notif-head"><strong>Notifications</strong><button id="notif-readall" class="ghost small" type="button" hidden>Tout marquer comme lu</button><button id="notif-close" class="ghost small" aria-label="Fermer">Fermer</button></div>
+    <div id="notif-list"></div>
+  </div>
+  <p class="stop-note">À consulter uniquement à l'arrêt — jamais en conduite.</p>
+  </div>
+  <p class="offline-note" id="offline-note" role="status" hidden><i class="pi pi-nuage" aria-hidden="true"></i> Hors ligne : fiches, urgences, contacts et éveil restent disponibles.</p>
+  <section class="carousel" id="carousel" aria-label="Informations à la une">
+    <div class="slides" id="slides"></div>
+  </section>
+  <div class="dots-row" id="dots-row"><div class="dots" id="dots" aria-hidden="true"></div><button class="all-news" data-go="list">Toutes les actus ›</button></div>
+
+  <div id="views"><!-- ecrans : views/*.html, inseres par js/boot.js --></div>
+
+  <!-- APPEL VIDEO : carte discrete de demande (sans son ni vibration) -->
+  <div id="call-invite" class="call-invite" role="status" aria-live="polite" hidden>
+    <p id="call-invite-t"></p>
+    <small>Répondez uniquement à l'arrêt, jamais en conduite.</small>
+    <div class="call-invite-btns"><button id="call-join" class="primary" type="button">Rejoindre</button><button id="call-later" class="ghost" type="button">Plus tard</button></div>
+  </div>
+  <!-- APPEL VIDEO : ecran d'appel -->
+  <div id="call-view" class="call-view" role="dialog" aria-modal="true" aria-label="Appel vidéo" hidden>
+    <video id="call-remote" class="call-remote" autoplay playsinline></video>
+    <video id="call-local" class="call-local" autoplay playsinline muted></video>
+    <div class="call-top"><strong id="call-with"></strong><span class="e2e-l">Appel chiffré, d'appareil à appareil</span></div>
+    <p id="call-status" class="call-status" aria-live="polite"></p>
+    <div class="call-btns">
+      <button id="call-mic" type="button" aria-pressed="false">Micro</button>
+      <button id="call-cam" type="button" aria-pressed="false">Caméra</button>
+      <button id="call-hang" class="call-hang" type="button">Raccrocher</button>
+    </div>
+  </div>
+
+  <!-- POPUP MESSAGE (usage unique, publie par le staff) -->
+  <div id="msg-pop" class="hpop" role="dialog" aria-labelledby="msg-pop-title" hidden>
+    <div class="hcard mpop">
+      <small>Message de l'encadrement</small>
+      <h2 id="msg-pop-title"></h2>
+      <p id="msg-pop-text"></p>
+      <div class="row"><button id="msg-pop-open" class="primary" hidden>Voir l'actu</button><button id="msg-pop-ok" class="ghost">Compris</button></div>
+    </div>
+  </div>
+
+  <!-- POPUP HYDRATATION -->
+  <div id="hydro-pop" class="hpop" hidden>
+    <div class="hcard">
+      <div id="hydro-media"></div>
+      <button id="hydro-like" class="mini" hidden>J'aime</button>
+      <h2>Pensez à boire !</h2>
+      <p id="hydro-today" class="hydro-today"></p>
+      <div class="row"><button id="hydro-drank" class="primary">J'ai bu</button><button id="hydro-close" class="ghost">Fermer</button></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONFIRMATION -->
+  <div id="toast" class="toast" hidden></div>
+
+</div>
+<script type="module" src="js/boot.js"></script>
+  <div id="sv-peek" class="sv-peek" aria-hidden="true" hidden><div class="sv-peek-scene"></div><b>+ ¼ de gourde</b></div>
+</body>
+</html>

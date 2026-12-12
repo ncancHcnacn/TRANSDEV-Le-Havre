@@ -1,0 +1,57 @@
+/* Parametres : horaires du staff, mon compte, affichage, alertes email, onglets. */
+
+/* Horaires staff */
+.dayrow2 { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+.dayrow2 button { flex: none; width: 52px; border: 1px solid var(--line); background: var(--surface); padding: 10px 0; font-size: 13px; font-family: inherit; cursor: pointer; }
+.dayrow2 button.on { background: #E00000; color: #fff; border-color: #FF0000; font-weight: bold; }
+.dayrow2 input { flex: 1; min-width: 0; font-family: inherit; font-size: 14px; padding: 10px; border: 1px solid var(--line); }
+.dayrow2 input:disabled { opacity: .35; }
+.panel input[type="time"], .panel input[type="date"] { width: 100%; font-family: inherit; font-size: 15px; padding: 12px; border: 1px solid var(--line); margin-bottom: 10px; }
+.panel .row input { width: auto; flex: 1; min-width: 0; margin-bottom: 0; }
+.offrow { display: flex; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.offrow span { flex: 1; }
+
+/* Mon compte */
+.acc-who { font-weight: bold; margin: 0 0 12px; }
+.acc-force { background: var(--bad-soft); border-left: 4px solid #FF0000; padding: 12px 14px; margin: 0 0 12px; color: var(--ink); }
+.acc-form label { display: block; margin: 10px 0 4px; font-size: 14px; }
+.acc-form input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px; border: 1px solid var(--ink); border-radius: 0; font: inherit; }
+
+/* Reglages d'accessibilite (Mon compte et ecran de connexion) */
+.a11y-seg { border: 0; padding: 0; margin: 0 0 14px; }
+.a11y-seg legend { font-weight: bold; font-size: 14px; margin-bottom: 6px; padding: 0; }
+.a11y-opts { display: flex; }
+.a11y-opts button { flex: 1; min-height: 48px; font: inherit; font-size: 15px; font-weight: bold; cursor: pointer;
+  background: var(--surface); color: var(--ink); border: 2px solid var(--ink); margin-left: -2px; }
+.a11y-opts button:first-child { margin-left: 0; }
+.a11y-opts button[aria-pressed="true"] { background: #E00000; border-color: #E00000; color: #fff; position: relative; }
+.a11y-opts button[aria-pressed="true"]::before { content: "✓ "; }
+.a11y-opts button:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 2px; position: relative; z-index: 1; }
+.a11y-opts button[data-k="fs"][data-v="1"] { font-size: 17px; }
+.a11y-opts button[data-k="fs"][data-v="2"] { font-size: 19px; }
+.a11y-cb { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.a11y-cb input { width: 24px; height: 24px; flex: none; margin: 2px 0 0; accent-color: #E00000; }
+.a11y-cb strong { display: block; font-size: 15px; }
+.a11y-cb small { font-size: 13px; color: var(--muted); }
+.auth-a11y { margin-top: 16px; text-align: left; }
+.auth-a11y summary { cursor: pointer; font-size: 14px; font-weight: bold; padding: 10px 0; }
+.auth-a11y .a11y-box { padding: 4px 0; }
+
+/* Alertes email (demonstration) */
+.al-demo { font-size: 11px; font-weight: normal; text-transform: uppercase; letter-spacing: .05em; border: 1px solid var(--line); padding: 1px 6px; vertical-align: middle; }
+.al-state { font-weight: bold; }
+.al-mail { border: 1px solid var(--line); background: var(--soft); padding: 10px 12px; margin-top: 8px; }
+.al-mail small { display: block; color: var(--muted); }
+.al-mail strong { display: block; margin: 4px 0; }
+.al-mail p { white-space: pre-line; font-size: 13px; margin: 0; }
+
+/* Onglets Parametres / Administration (staff) */
+.set-tabs { display: flex; margin: 0 0 14px; border-bottom: 2px solid var(--ink); }
+.set-tabs[hidden] { display: none; }
+.set-tabs button { flex: 1; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: bold; padding: 12px 8px; cursor: pointer; border-bottom: 4px solid transparent; margin-bottom: -2px; }
+.set-tabs button[aria-current="page"] { border-bottom-color: #FF0000; color: var(--red-ink); }
+
+/* Supprimer mon compte */
+.acc-del summary { cursor: pointer; font-weight: bold; color: var(--accent-ink); padding: 4px 0; }
+.acc-del[open] summary { margin-bottom: 10px; }
+.acc-del label { display: grid; gap: 6px; margin: 10px 0; }

@@ -1,0 +1,57 @@
+/* Popups douces, notifications, boite a suggestions. */
+
+/* Popups douces : carte en bas d'ecran, sans voile sombre ni blocage de
+   l'appli (on peut continuer a utiliser l'ecran derriere), entree en glissant. */
+.hpop { position: fixed; inset: auto 0 0 0; display: flex; justify-content: center; padding: 14px; z-index: 50; pointer-events: none; }
+.hpop[hidden] { display: none; }
+.hcard { background: var(--surface); padding: 20px; width: 100%; max-width: 380px; text-align: center; pointer-events: auto;
+  border-top: 4px solid #FF0000; box-shadow: 0 10px 34px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.12);
+  animation: pop-in .42s cubic-bezier(.2,.9,.25,1.15) both; }
+.hpop.out .hcard { animation: pop-out .22s ease-in both; }
+.hcard .row { justify-content: center; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(40px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes pop-out { to { opacity: 0; transform: translateY(24px) scale(.98); } }
+@media (min-width: 700px) { .hpop { inset: auto 24px 24px auto; justify-content: flex-end; } }
+@media (prefers-reduced-motion: reduce) { .hcard, .hpop.out .hcard { animation: none; } }
+/* Popup message : texte a gauche, etiquette discrete. */
+.mpop { text-align: left; }
+.mpop small { font-size: 11px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-ink); }
+.mpop p { white-space: pre-line; color: var(--ink); font-size: 15px; }
+#hydro-media .photo-frame { line-height: 0; }
+#hydro-media video, #hydro-media img { width: 100%; max-height: 160px; object-fit: cover; }
+.photo-theme { margin: 6px 0 0; font-size: 12px; font-weight: bold; }
+.photo-theme .th-chip { margin-left: 4px; }
+.hdrop { font-size: 90px; animation: breathe 4s ease-in-out infinite; }
+.hcard h2 { margin: 8px 0 4px; }
+.hcard p { color: var(--muted); font-size: 14px; }
+.imgpick.bigpick { font-size: 17px; font-weight: bold; background: #E00000; color: #fff; border: 0; }
+/* Notifications */
+.topbar { position: relative; }
+.notif-btn { position: relative; }
+.notif-count { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; background: var(--surface); color: var(--red-ink); border: 2px solid #FF0000; font-size: 11px; font-weight: bold; line-height: 16px; text-align: center; box-sizing: border-box; }
+.notif-count[hidden] { display: none; }
+.notif-panel { position: absolute; z-index: 50; right: 8px; left: 8px; max-width: 420px; margin-left: auto; background: var(--surface); color: var(--ink); border: 2px solid var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.25); max-height: 70vh; overflow: auto; }
+.notif-panel[hidden] { display: none; }
+.phone { position: relative; }
+.notif-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+#notif-readall { margin-left: auto; margin-right: 8px; }
+.notif-item { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; font-family: inherit; background: var(--surface); border: 0; border-bottom: 1px solid var(--line); padding: 12px; cursor: pointer; color: var(--ink); }
+.notif-item:hover { background: var(--soft); }
+.notif-item .g-txt { flex: 1; font-weight: bold; }
+.notif-item .g-txt small { display: block; font-weight: normal; color: var(--muted); }
+.notif-item .chev { color: var(--red-ink); font-size: 24px; font-weight: bold; }
+.notif-empty { padding: 14px 12px; margin: 0; color: var(--muted); }
+.notif-sec { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--soft); border-bottom: 1px solid var(--line); font-size: 13px; }
+.notif-item.old .g-txt { font-weight: normal; }
+.notif-item.old .g-ico { opacity: .6; }
+.notif-item:disabled { cursor: default; color: var(--muted); }
+.notif-item:disabled:hover { background: var(--surface); }
+.pi-cloche { --pi: url("../../img/picto/cloche.svg"); }
+/* Boite a suggestions (accueil : entree discrete, blanche) */
+.talk.sugg-entry { background: var(--surface); color: var(--ink); border: 2px solid var(--ink); margin-top: 14px; }
+.talk.sugg-entry small { color: var(--accent-ink); }
+.sa-list { display: grid; gap: 10px; }
+.sa-item { background: var(--surface); border-left: 4px solid var(--warn-2); padding: 12px 14px; transition: opacity .2s, transform .2s; }
+.sa-item small { font-size: 12px; color: var(--muted); text-transform: capitalize; }
+.sa-item p { margin: 6px 0 10px; white-space: pre-wrap; font-size: 15px; }
+.sa-item.gone { opacity: 0; transform: translateX(20px); }

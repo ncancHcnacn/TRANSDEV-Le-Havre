@@ -1,0 +1,46 @@
+/* Formats telephone et tablette : petits ecrans, paysage. */
+
+/* Responsive : base mobile-first, adaptation par format. */
+.phone { padding-bottom: env(safe-area-inset-bottom, 0px); }
+#p-timer { font-size: clamp(64px, 22vw, 84px); }
+.hdrop { font-size: clamp(64px, 22vw, 90px); }
+.rest-count { font-size: clamp(72px, 24vw, 96px); }
+.action { font-size: clamp(32px, 10vw, 40px); }
+.bar .back { flex: none; }
+.bar h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tmeta { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mrow span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Petits telephones */
+@media (max-width: 360px) {
+  .topbar { padding: 12px; font-size: 13px; }
+  .chip { display: none; }
+  main { padding: 10px 10px 20px; }
+  .action { padding: 14px 10px; }
+  .slide strong { font-size: 18px; }
+  .arrow { width: 56px; height: 56px; }
+}
+/* Tablettes et PC : colonne elargie, meme confort */
+@media (min-width: 700px) {
+  .phone { max-width: 560px; box-shadow: 0 0 40px rgba(0,0,0,.5); }
+}
+/* Paysage / faible hauteur : tasser le lecteur */
+@media (max-height: 500px) {
+  .player { min-height: 100vh; padding: 10px; }
+  #p-timer { font-size: 56px; margin: 4px 0; }
+  .player h2 { font-size: 22px; }
+  .p-bottom { padding-top: 12px; }
+}
+/* Petits ecrans : en-tete admin (3 boutons), onglets du Manuel, editeur d'actus */
+@media (max-width: 360px) {
+  .top-right { gap: 6px; }
+  .top-right .logout { width: 36px; height: 36px; }
+  .home-link { min-width: 0; }
+  .logo { height: 26px; }
+  .logo-text { font-size: 14px; }
+  .g-cats button { font-size: 12px; padding: 10px 2px; overflow-wrap: anywhere; }
+  .mrow .mini { padding: 8px 6px; }
+  .sv-tiles { gap: 6px; }
+  .sv-tile { padding: 8px 8px 12px; }
+  .sv-tile b { font-size: 13px; }
+}
+.acc-del input { display: block; width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--ink); border-radius: 0; font: inherit; }

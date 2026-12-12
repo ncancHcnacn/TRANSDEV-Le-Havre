@@ -1,0 +1,108 @@
+# Mon Espace : prod (app) + dev live-reload (dev) + base SQLite (db). Config dans .env.
+# Nom de projet fixe : reseau mon-espace_default, volumes mon-espace_*.
+name: mon-espace
+services:
+  # Base SQLite servie par rqlite (API HTTP sur le reseau interne seulement,
+  # aucun port publie). Nom d'hote fixe : l'identite du noeud en depend.
+  db:
+    image: rqlite/rqlite:10.9.0
+    hostname: mon-espace-db
+    environment:
+      NODE_ID: mon-espace-db
+    volumes:
+      - db:/rqlite/file
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      args:
+        RUST_VERSION: ${RUST_VERSION:-1.90-slim}
+    image: ${IMG:-mon-espace:latest}
+    # Joignable seulement depuis la machine : le reseau passe par le proxy HTTPS.
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      DEMO_ACCOUNTS: ${DEMO_ACCOUNTS:-0}
+      ADMIN_MATRICULE: ${ADMIN_MATRICULE:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_FUNCTION: ${ADMIN_FUNCTION:-chef_equipe}
+      DB_URL: http://db:4001
+      # Appels video hors du reseau local : relais STUN/TURN (service turn).
+      ICE_URLS: ${ICE_URLS:-}
+      TURN_SECRET: ${TURN_SECRET:-}
+    depends_on:
+      - db
+    # Fichiers seulement (photos, videos, medias des guides) ; donnees en base.
+    volumes:
+      - data:/app/data
+  # Meme port que app : lancer l'un OU l'autre (make dev / make up).
+  dev:
+    image: rust:${RUST_VERSION:-1.90-slim}
+    working_dir: /app
+    # ffmpeg : compression automatique des videos (installe au premier lancement).
+    command: sh -c "command -v ffmpeg >/dev/null || (apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null); command -v cargo-watch >/dev/null || cargo install cargo-watch --locked; exec cargo watch -w src -w Cargo.toml -x run"
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      # Dev : comptes de demonstration 9007/8001/8002/8003 (mot de passe 1234).
+      DEMO_ACCOUNTS: ${DEMO_ACCOUNTS:-1}
+      # Sans demo, compte d'administration initial (sinon personne ne peut se connecter).
+      ADMIN_MATRICULE: ${ADMIN_MATRICULE:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_FUNCTION: ${ADMIN_FUNCTION:-chef_equipe}
+      DB_URL: http://db:4001
+      ICE_URLS: ${ICE_URLS:-}
+      TURN_SECRET: ${TURN_SECRET:-}
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+      - cargo-home:/usr/local/cargo
+      - data:/app/data
+
+  # HTTPS devant l'appli (obligatoire pour le chat chiffre hors localhost).
+  # UPSTREAM=app:8080 (prod) ou dev:8080 (make dev).
+  proxy:
+    build: ./proxy
+    # Reseau de l'hote : le proxy voit les IP du PC (certificat a jour meme si
+    # le Wi-Fi change d'adresse) et joint l'appli sur 127.0.0.1.
+    network_mode: host
+    environment:
+      UPSTREAM: ${UPSTREAM:-127.0.0.1:8080}
+      HTTPS_PORT: ${HTTPS_PORT:-8443}
+      HTTP_PORT: ${HTTP_PORT:-8081}
+      CERT_HOSTS: ${CERT_HOSTS:-}
+    volumes:
+      - certs:/etc/nginx/certs
+
+  # Relais STUN/TURN (coturn) pour les appels video entre reseaux differents
+  # (4G <-> Wi-Fi). Optionnel : `make turn` (profil "turn"). La machine doit
+  # etre joignable depuis Internet : ports 3478 (UDP et TCP) et
+  # TURN_MIN_PORT-TURN_MAX_PORT (UDP) ouverts. Image et son restent chiffres de
+  # bout en bout : le relais transporte sans pouvoir lire.
+  turn:
+    image: coturn/coturn:4.7
+    profiles: ["turn"]
+    # Reseau de l'hote : un relais a besoin d'une plage de ports UDP.
+    network_mode: host
+    environment:
+      TURN_SECRET: ${TURN_SECRET:-}
+      TURN_REALM: ${TURN_REALM:-mon-espace}
+      TURN_EXTERNAL_IP: ${TURN_EXTERNAL_IP:-}
+      TURN_MIN_PORT: ${TURN_MIN_PORT:-49160}
+      TURN_MAX_PORT: ${TURN_MAX_PORT:-49200}
+      TURN_ALLOW_LAN: ${TURN_ALLOW_LAN:-0}
+    # Script de lancement (verifie le secret, protege le reseau interne).
+    entrypoint: ["sh", "/turn-start.sh"]
+    volumes:
+      - ./turn/turn-start.sh:/turn-start.sh:ro
+    restart: unless-stopped
+
+volumes:
+  db:
+  certs:
+  data:
+  cargo-home:

@@ -1,0 +1,90 @@
+<!-- Connexion, Parametres (mon compte), horaires du staff.
+     Insere dans index.html au demarrage par js/boot.js. -->
+  <!-- VUE CONNEXION -->
+  <main id="view-auth" hidden>
+    <div class="auth-card">
+      <img class="auth-logo" src="img/logo-white.png" alt="Transdev Le Havre">
+      <h1>Mon Espace</h1>
+      <input id="auth-user" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Matricule (4 chiffres)" autocomplete="username" spellcheck="false">
+      <input id="auth-pass" type="password" placeholder="Mot de passe" autocomplete="current-password">
+      <div id="auth-server-row" hidden><input id="auth-server" type="url" inputmode="url" placeholder="Adresse du serveur (https://…)" autocomplete="off"></div>
+      <button id="auth-submit" class="primary">Se connecter</button>
+      <p class="err" id="auth-err" role="alert"></p>
+      <details class="auth-a11y"><summary>Affichage : nuit, taille du texte, daltonien</summary><div class="a11y-box"></div></details>
+    </div>
+  </main>
+
+  <!-- VUE MON COMPTE -->
+  <main id="view-account" hidden>
+    <div class="bar">
+      <button class="back" id="acc-back" data-go="home">‹ Accueil</button>
+      <h1>Paramètres</h1>
+    </div>
+    <nav class="set-tabs" data-staff hidden aria-label="Paramètres et administration"><button type="button" data-go="account">Paramètres</button><button type="button" data-go="admin">Administration</button></nav>
+    <p id="acc-force" class="acc-force" role="alert" hidden><strong>Mot de passe provisoire.</strong> Choisissez votre propre mot de passe pour accéder à l'application.</p>
+    <section class="panel">
+      <p id="acc-who" class="acc-who"></p>
+      <button id="acc-logout" class="ghost">Se déconnecter</button>
+    </section>
+    <section class="panel">
+      <h2>Affichage et accessibilité</h2>
+      <div class="a11y-box"></div>
+    </section>
+    <section class="panel">
+      <h2>Popups et sons</h2>
+      <label class="check"><input type="checkbox" id="pop-eau"> Rappels « Pensez à boire »</label>
+      <label class="check"><input type="checkbox" id="pop-msg"> Messages de l'équipe</label>
+      <label class="check"><input type="checkbox" id="pop-son"> Sons (popups et éveil musculaire)</label>
+      <p class="hint">Réglage propre à ce téléphone.</p>
+    </section>
+    <section class="panel acc-form" id="acc-alerts" hidden>
+      <h2>Alertes par email <small class="al-demo">démonstration</small></h2>
+      <p>Recevez un email quand quelqu'un écrit à votre service. L'email dit seulement qui a écrit : le message reste chiffré et se lit dans l'application.</p>
+      <p id="al-state" class="al-state"></p>
+      <label>Adresse email<input id="al-email" type="email" autocomplete="email" placeholder="prenom.nom@exemple.fr"></label>
+      <p class="err" id="al-err" role="alert"></p>
+      <div class="row"><button id="al-save" class="primary">Enregistrer</button><button id="al-off" class="ghost" hidden>Désactiver</button></div>
+      <h3>Derniers emails</h3>
+      <p class="hint">Démonstration : aucun email ne part vraiment. Voici ceux qui auraient été envoyés.</p>
+      <div id="al-list"></div>
+    </section>
+    <section class="panel acc-form">
+      <h2>Changer de mot de passe</h2>
+      <label>Mot de passe actuel<input id="acc-old" type="password" autocomplete="current-password"></label>
+      <label>Nouveau mot de passe<input id="acc-new" type="password" autocomplete="new-password"></label>
+      <label>Confirmer le nouveau mot de passe<input id="acc-new2" type="password" autocomplete="new-password"></label>
+      <p class="hint">8 caractères minimum, pas uniquement des chiffres, sans votre matricule. Vos autres appareils seront déconnectés.</p>
+      <p class="err" id="acc-err" role="alert"></p>
+      <button id="acc-save" class="primary">Enregistrer</button>
+    </section>
+    <details class="panel acc-del">
+      <summary>Supprimer mon compte</summary>
+      <p>Votre compte sera supprimé <strong>définitivement</strong> : vos conversations, vos messages et vos sessions sont effacés du serveur, et votre suivi (gourdes, bilans) est effacé de ce téléphone. Les statistiques anonymes déjà envoyées ne sont pas concernées.</p>
+      <label>Mot de passe, pour confirmer<input id="acc-del-pass" type="password" autocomplete="current-password"></label>
+      <p class="err" id="acc-del-err" role="alert"></p>
+      <button id="acc-del-go" class="danger-btn">Supprimer définitivement mon compte</button>
+    </details>
+  </main>
+
+  <!-- VUE HORAIRES STAFF -->
+  <main id="view-hours" hidden>
+    <div class="bar">
+      <button class="back" data-go="chat">‹ Chat</button>
+      <h1>Mes horaires</h1>
+    </div>
+    <section class="panel">
+      <h2>Horaires par jour</h2>
+      <p>Touchez un jour pour l'ouvrir ou le fermer, réglez ses heures.</p>
+      <div id="h-days"></div>
+      <p id="h-label-prev"></p>
+      <button id="h-save" class="primary">Enregistrer</button>
+      <p class="err" id="hours-err" role="alert"></p>
+    </section>
+    <section class="panel">
+      <h2>Absences (vacances…)</h2>
+      <div id="off-list"></div>
+      <div class="row"><input id="off-from" type="date"><input id="off-to" type="date"></div>
+      <input id="off-label" type="text" placeholder="Motif (Vacances, formation…)">
+      <button id="off-add" class="primary">Ajouter</button>
+    </section>
+  </main>

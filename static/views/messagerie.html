@@ -1,0 +1,24 @@
+<!-- Messagerie chiffree (liste des conversations, conversation ouverte).
+     Insere dans index.html au demarrage par js/boot.js. -->
+  <!-- VUE CHAT -->
+  <main id="view-chat" hidden>
+    <div class="bar">
+      <button class="back" id="chat-back">‹ Retour</button>
+      <h1 id="chat-title">Discuter</h1>
+    </div>
+    <aside id="chat-side" class="guides chat-side" aria-label="Conversations" hidden></aside>
+    <div id="chat-pick" class="guides"></div>
+    <div id="chat-e2e" class="e2e"><i class="pi pi-cadenas" aria-hidden="true"></i> Privé et chiffré</div>
+    <div id="chat-thread" hidden>
+      <p id="chat-meta" class="chat-meta"></p>
+      <button id="chat-call" class="ghost chat-call" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><rect x="2" y="6" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10.5 22 7v10l-6-3.5z" fill="currentColor"/></svg>Proposer un appel vidéo</button>
+      <div id="chat-msgs" class="msgs"></div>
+      <p id="chat-typing" class="typing" aria-live="polite" hidden></p>
+      <p class="err" id="chat-err" role="alert"></p>
+      <div class="chat-form" id="chat-form"><input id="chat-input" type="text" placeholder="Écrivez un message…" autocomplete="off"><button id="chat-mic" class="ghost chat-mic" type="button" aria-label="Enregistrer un message vocal"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id="chat-send" class="primary" aria-label="Envoyer"><i class="pi pi-envoi" aria-hidden="true"></i></button></div>
+      <div class="chat-rec" id="chat-rec" hidden><span class="rec-dot" aria-hidden="true"></span><span role="timer" aria-label="Enregistrement en cours"><b id="chat-rec-t">0:00</b></span><button id="chat-rec-cancel" class="ghost" type="button">Annuler</button><button id="chat-rec-send" class="primary" type="button">Envoyer</button></div>
+      <label class="ttl">Conversation supprimée pour tous
+        <select id="chat-ttl"></select></label>
+      <p class="hint">Pas pour les urgences : appelez le 15 ou le PCC.</p>
+    </div>
+  </main>

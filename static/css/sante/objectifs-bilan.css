@@ -1,0 +1,59 @@
+/* Objectifs d'equipe et bilan « Comment ca va ? ». */
+
+/* Objectifs d'equipe */
+.goals { display: grid; gap: 10px; margin-bottom: 8px; }
+.goals[hidden] { display: none; }
+.goal { background: var(--surface); border: 2px solid var(--ink); padding: 14px 16px; }
+.goal-h { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.goal-h strong { font-size: 16px; }
+.goal-st { font-size: 12px; font-weight: bold; color: var(--red-ink); white-space: nowrap; }
+.goal-bar { height: 14px; background: var(--soft); margin: 10px 0 6px; }
+.goal-bar i { display: block; height: 100%; background: #E00000; transition: width .6s ease; }
+.goal-won .goal-bar i { background: var(--ok-fill); } .goal-won .goal-st { color: var(--ok); }
+.goal-soon .goal-st, .goal-over .goal-st { color: var(--muted); }
+.goal-n { display: flex; justify-content: space-between; font-size: 14px; }
+.goal-n b { font-size: 18px; }
+.goal-d { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.goal .row { margin-top: 10px; }
+.lbl { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: bold; flex: 1; margin-bottom: 8px; }
+.lbl input, .lbl select { font: inherit; font-weight: normal; padding: 10px; border: 1px solid var(--line); background: var(--surface); }
+@media (min-width: 1024px) { #view-goadmin { max-width: 884px; } #goals-box { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); } }
+.go-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.go-row .lbl:nth-child(2) { grid-column: 2; }
+.go-row .lbl:nth-child(3) { grid-column: 1; }
+.lbl input, .lbl select { width: 100%; min-width: 0; }
+@media (min-width: 600px) { .go-row { grid-template-columns: 1fr 1fr 1fr; } .go-row .lbl:nth-child(n) { grid-column: auto; } }
+/* Bilan "Comment ca va ?" */
+.quiz-step { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.quiz-prog { height: 6px; background: var(--soft); margin-bottom: 18px; }
+.quiz-prog i { display: block; height: 100%; background: #E00000; transition: width .3s; }
+.quiz-q { font-size: 20px; line-height: 1.3; margin: 0 0 16px; }
+.quiz-a { display: grid; gap: 10px; }
+.quiz-a button { font: inherit; font-size: 16px; text-align: left; padding: 16px; background: var(--surface); color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.quiz-a button:hover, .quiz-a button.on { background: var(--inverse); color: #fff; }
+.quiz-prev { margin-top: 14px; }
+.qr-alert { background: #E00000; color: #fff; padding: 14px 16px; margin-bottom: 16px; }
+.qr-dims { display: grid; gap: 10px; margin-bottom: 18px; }
+.qr-dim { display: grid; grid-template-columns: 130px 1fr 64px; gap: 10px; align-items: center; font-size: 14px; }
+.qr-dim b { text-align: right; }
+.qr-bar { height: 12px; background: var(--soft); }
+.qr-bar i { display: block; height: 100%; background: var(--ok-fill); }
+.qr-l1 .qr-bar i { background: var(--warn-fill); } .qr-l1 b { color: var(--warn); }
+.qr-l2 .qr-bar i { background: #E00000; } .qr-l2 b { color: var(--red-ink); }
+.qr-l0 b { color: var(--ok); }
+.qr-adv { border: 3px solid #392150; padding: 16px; margin-bottom: 14px; }
+.qr-adv small { text-transform: uppercase; letter-spacing: .06em; font-weight: bold; color: #392150; font-size: 12px; }
+.qr-adv h3 { margin: 4px 0 10px; font-size: 17px; }
+.qr-adv ol { margin: 0 0 10px; padding-left: 20px; } .qr-adv li { margin-bottom: 6px; }
+.qr-also { font-size: 14px; }
+.talk-mini { display: block; width: 100%; font: inherit; font-weight: bold; text-align: left; padding: 14px 16px; background: #E00000; color: #fff; border: 0; margin: 10px 0; cursor: pointer; }
+@media (min-width: 1024px) { #view-quiz { max-width: 884px; } }
+/* Bilan inquietant : proposer d'appeler l'infirmiere */
+.qr-nurse { border: 3px solid #FF0000; background: var(--surface); padding: 14px 16px; margin: 0 0 16px; display: grid; gap: 10px; }
+.qr-nurse h3 { margin: 0; font-size: 18px; }
+.qr-nurse p { margin: 0; }
+.qr-call { display: flex; align-items: center; justify-content: center; gap: 12px; background: #E00000; color: #fff; font-weight: bold; font-size: 17px; padding: 12px 14px; text-decoration: none; }
+.qr-call .pi { font-size: 26px; }
+.qr-call span { display: flex; flex-direction: column; }
+.qr-call small { font-size: 15px; font-weight: normal; }
+.qr-nurse .ghost { margin: 0; }

@@ -1,0 +1,27 @@
+/* Respiration guidee (plume). */
+
+/* Respiration : plume qui monte et descend avec le souffle */
+.sf-stage { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 22px 18px 0;
+  background: radial-gradient(120% 70% at 50% 40%, #2E2A26 0%, var(--inverse) 55%, #121212 100%); }
+.sf-phase { font-size: 28px; font-weight: bold; margin: 0; min-height: 36px; letter-spacing: .02em; }
+.sf-help { font-size: 15px; line-height: 1.4; margin: 6px auto 16px; max-width: 300px; opacity: .85; min-height: 42px; }
+.sf-sky { position: relative; height: min(58vh, 480px); display: grid; place-items: center; }
+.sf-float { position: relative; display: grid; place-items: center; will-change: transform; }
+.sf-halo { position: absolute; width: 230px; height: 230px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,205,90,.55) 0%, rgba(255,180,60,.18) 40%, rgba(255,160,40,0) 70%); will-change: transform, opacity; }
+.sf-plume { position: relative; width: min(240px, 62vw); height: auto; image-rendering: pixelated;
+  filter: drop-shadow(0 0 10px rgba(255,200,80,.6)); will-change: transform; }
+.sf-sky { overflow: hidden; }
+.sf-spark { position: absolute; bottom: -10px; width: 4px; height: 4px; background: #FFE08A; opacity: 0;
+  transform: scale(var(--s, 1)); animation: sf-rise linear infinite; }
+@keyframes sf-rise {
+  0% { transform: translateY(0) scale(var(--s, 1)); opacity: 0; }
+  15% { opacity: .8; }
+  100% { transform: translateY(calc(-1 * min(58vh, 480px) - 20px)) scale(var(--s, 1)); opacity: 0; }
+}
+.sf-go { display: block; margin: 0 auto 18px; min-width: 180px; padding: 14px 28px; font: inherit; font-weight: bold; font-size: 17px;
+  color: var(--ink); background: var(--surface); border: 0; cursor: pointer; }
+.sf-stage.on .sf-go { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.6); }
+.sf-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,.12); }
+.sf-prog i { display: block; height: 100%; width: 0; background: #E00000; }
+#view-souffle .hint { text-align: center; }

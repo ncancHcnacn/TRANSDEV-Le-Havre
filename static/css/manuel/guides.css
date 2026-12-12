@@ -1,0 +1,48 @@
+/* Manuel : guides, video, edition, tri. */
+
+/* Manuel */
+.searchbar { width: 100%; font-family: inherit; font-size: 16px; padding: 14px; border: 1px solid var(--line); margin-bottom: 10px; background: var(--surface); }
+#view-manuel .row { margin: 0 0 12px; }
+.guides { display: grid; gap: 10px; }
+.guide-btn { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; font-family: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; }
+.g-ico { font-size: 30px; flex: none; }
+.g-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 16px; font-weight: bold; color: var(--ink); }
+.g-txt small { font-size: 12px; font-weight: normal; color: var(--muted); }
+.guide-btn .chev { color: var(--red-ink); font-size: 26px; font-weight: bold; }
+#g-step-text { font-size: 17px; color: var(--ink); }
+.g-img { width: 100%; max-height: 260px; object-fit: cover; }
+.g-img[hidden] { display: none; }
+.g-ph { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 80px; color: #fff; }
+.g-ph[hidden] { display: none; }
+.grow { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 4px; }
+.arrow { border: 0; background: #E00000; color: #fff; width: 64px; height: 64px; font-size: 32px; font-weight: bold; cursor: pointer; font-family: inherit; }
+.arrow:disabled { opacity: .35; cursor: default; }
+#g-count { font-weight: bold; }
+.alert { background: var(--inverse); color: #fff; border-left: 8px solid #FF0000; padding: 12px 14px; font-size: 13px; margin-bottom: 12px; }
+.warnline { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--inverse); color: #fff; padding: 12px 20px; font-size: 14px; font-weight: bold; z-index: 60; max-width: 90vw; text-align: center; }
+.toast[hidden] { display: none; }
+/* Guides : video et edition */
+.g-video { width: 100%; max-height: 60vh; background: var(--inverse); display: block; margin-bottom: 12px; }
+.g-video[hidden] { display: none; }
+.g-ph .pi-lg { width: 96px; height: 96px; }
+.picto-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; margin-bottom: 14px; }
+.picto-btn { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--ink); border: 1px solid var(--line); cursor: pointer; padding: 6px; }
+.picto-btn .pi { width: 100%; height: 100%; }
+.picto-btn.on { background: #E00000; color: #fff; border-color: #FF0000; }
+.ge-step { border: 1px solid var(--line); padding: 10px; margin-bottom: 10px; }
+.ge-step-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+.ge-step .throw img { max-width: 120px; max-height: 90px; object-fit: cover; }
+#ge-prog { width: 100%; height: 14px; margin-bottom: 10px; accent-color: #FF0000; }
+#ge-steps-box[hidden], #ge-video-box[hidden], #g-steps-box[hidden], #g-nav[hidden], #g-video-box[hidden] { display: none; }
+.hdrop .pi-lg { width: clamp(64px, 22vw, 90px); height: clamp(64px, 22vw, 90px); color: #36A5AC; }
+.card strong .pi { width: 1.3em; height: 1.3em; }
+.logout { display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 0; }
+.top-right { min-width: 0; }
+.chip { min-width: 0; flex: 1 1 auto; }
+@media (max-width: 420px) { .chip { display: none; } }
+/* Manuel : le tri tient sur une ligne, "Guide au hasard" prend le reste */
+#guide-sort { flex: 0 0 auto; white-space: nowrap; }
+#guide-random { flex: 1 1 auto; min-width: 0; }
+#guide-random { white-space: nowrap; }
+@media (max-width: 360px) { #guide-sort, #guide-random { padding-left: 10px; padding-right: 10px; font-size: 14px; } }

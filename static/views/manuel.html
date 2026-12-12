@@ -1,0 +1,201 @@
+<!-- Manuel (guides), urgences, contacts sites, signalements Mobirecord.
+     Insere dans index.html au demarrage par js/boot.js. -->
+  <!-- VUE MANUEL -->
+  <main id="view-manuel" hidden>
+    <div class="bar">
+      <button class="back" data-go="home">‹ Accueil</button>
+      <h1>Manuel</h1>
+    </div>
+    <div class="alert"><strong>Veille uniquement.</strong> Ces fiches sont des rappels : pour tout incident en cours, appelez le PCC.</div>
+    <div id="guide-cats" class="g-cats" role="tablist" aria-label="Catégories">
+      <button role="tab" data-cat="technique" aria-selected="true">Technique</button>
+      <button role="tab" data-cat="pratique" aria-selected="false">Bonnes pratiques</button>
+      <button role="tab" data-cat="admin" aria-selected="false">Administratif</button>
+    </div>
+    <input id="guide-search" class="searchbar" type="search" placeholder="Rechercher dans tous les manuels…" autocomplete="off">
+    <div class="row"><button id="guide-sort" class="ghost">Trier : A→Z</button><button id="guide-random" class="primary">Manuel au hasard</button></div>
+    <div id="guide-list" class="guides"></div>
+    <button id="guide-quiz-all" class="g-quizall"><span class="g-txt">Tester mes connaissances<small id="guide-quiz-sub"></small></span><span class="chev">›</span></button>
+  </main>
+
+  <!-- VUE GUIDE -->
+  <main id="view-guide" hidden>
+    <div class="bar">
+      <button class="back" data-go="manuel">‹ Manuel</button>
+      <h1 id="guide-title">Guide</h1>
+    </div>
+    <section class="panel g-choice" id="g-choice" hidden>
+      <h2>Comment voulez-vous le consulter ?</h2>
+      <button id="g-pick-video" class="g-pick"><i class="pi pi-oeil" aria-hidden="true"></i><span>Vidéo<small id="g-pick-video-sub">Regarder la procédure</small></span></button>
+      <button id="g-pick-text" class="g-pick"><i class="pi pi-manuel" aria-hidden="true"></i><span>Texte<small id="g-pick-text-sub">Pas à pas</small></span></button>
+      <button id="g-pick-quiz" class="ghost" hidden>Passer directement au quiz ›</button>
+    </section>
+    <section class="panel" id="g-steps-box">
+      <p id="g-step-text"></p>
+      <img id="g-step-img" class="g-img" alt="" hidden>
+      <div id="g-step-ph" class="g-ph s1"></div>
+    </section>
+    <div class="grow" id="g-nav"><button id="g-prev" class="arrow">‹</button><span id="g-count"></span><button id="g-next" class="arrow">›</button></div>
+    <section class="panel" id="g-video-box" hidden>
+      <video id="g-video" class="g-video" controls playsinline preload="metadata"></video>
+      <p id="g-video-off" class="hint" hidden>Vidéo indisponible hors ligne : reconnectez-vous au réseau pour la regarder.</p>
+      <p id="g-video-text"></p>
+      <button id="g-video-done" class="primary">J'ai compris</button>
+    </section>
+    <section class="panel g-end" id="g-end" hidden>
+      <h2>Manuel validé</h2>
+      <p id="g-end-text"></p>
+      <button id="g-end-quiz" class="primary">Faire le quiz</button>
+      <button id="g-end-back" class="ghost">Retour au Manuel</button>
+    </section>
+    <section class="panel g-quiz" id="g-quiz" hidden>
+      <p id="gq-count" class="gq-count"></p>
+      <div class="gq-bar"><i id="gq-bar"></i></div>
+      <h2 id="gq-q"></h2>
+      <div id="gq-answers" class="gq-answers"></div>
+      <p id="gq-feedback" class="gq-feedback" aria-live="polite"></p>
+      <button id="gq-next" class="primary" hidden>Question suivante</button>
+    </section>
+    <section class="panel g-quiz" id="g-score" hidden>
+      <p id="gq-score" class="gq-score"></p>
+      <p id="gq-score-text"></p>
+      <button id="gq-again" class="primary">Recommencer le quiz</button>
+      <button id="gq-review" class="ghost">Revoir le manuel</button>
+      <button id="gq-back" class="ghost">Retour au Manuel</button>
+    </section>
+    <p class="warnline">Fiche de rappel — en cas d'incident, appelez le PCC.</p>
+  </main>
+
+  <!-- VUE URGENCES -->
+  <main id="view-urgences" hidden>
+    <div class="bar">
+      <button class="back" id="urg-back" data-go="sante">‹ Retour</button>
+      <h1>Guide d'urgence</h1>
+    </div>
+    <section class="urg urg-pcc">
+      <h2 data-nopcc>Urgence liée au travail : appelez le PCC</h2>
+      <p>Accident ou incident de circulation, malaise d'un voyageur, agression à bord, panne, véhicule ou voyageur en danger : arrêtez-vous en sécurité et prévenez <strong>d'abord</strong> le Poste de Commandement Centralisé, par la radio du véhicule ou par téléphone. Il coordonne les secours et vous dit quoi faire.</p>
+      <div class="calls"><a class="callbtn" data-phone="pcc"><strong data-num></strong><span>Appeler le PCC</span></a></div>
+    </section>
+
+    <p class="urg-intro">Pour vous-même, si l'infirmière n'est pas disponible : votre message lui parviendra à son retour. En attendant, trouvez ci-dessous la bonne réponse à votre situation.</p>
+
+    <section class="urg s1">
+      <h2>Danger immédiat</h2>
+      <p>Douleur dans la poitrine, malaise, perte de connaissance, difficulté à respirer, paralysie ou trouble de la parole, saignement important.</p>
+      <p><strong>N'attendez pas, appelez tout de suite.</strong> Restez auprès de la personne et suivez les consignes au téléphone.</p>
+      <div class="calls"><a class="callbtn" href="tel:15"><strong>15</strong><span>SAMU</span></a><a class="callbtn" href="tel:112"><strong>112</strong><span>Urgence européenne</span></a></div>
+    </section>
+
+    <section class="urg s5">
+      <h2>Détresse, idées suicidaires</h2>
+      <p>Vous pensez au suicide, ou vous êtes inquiet pour un collègue ? Parlez-en maintenant à un professionnel. C'est gratuit, confidentiel et ouvert 24h/24.</p>
+      <div class="calls"><a class="callbtn" href="tel:3114"><strong>3114</strong><span>Prévention du suicide</span></a></div>
+    </section>
+
+    <section class="urg s2">
+      <h2>Agression ou violence</h2>
+      <p>Mettez-vous en sécurité, puis appelez. Signalez ensuite l'incident à votre hiérarchie.</p>
+      <div class="calls"><a class="callbtn" href="tel:17"><strong>17</strong><span>Police secours</span></a><a class="callbtn" href="tel:3919"><strong>3919</strong><span>Violences Femmes Info</span></a><a class="callbtn" href="tel:119"><strong>119</strong><span>Enfance en danger</span></a></div>
+    </section>
+
+    <section class="urg s6">
+      <h2>Problème de santé qui peut attendre quelques heures</h2>
+      <p>Fièvre, douleur supportable, petite blessure, besoin d'un médecin le soir ou le week-end : appelez votre médecin traitant ou la permanence des soins. Pour un médicament, cherchez la pharmacie de garde.</p>
+      <div class="calls"><a class="callbtn" href="tel:116117"><strong>116 117</strong><span>Médecin de garde</span></a><a class="callbtn" href="tel:3237"><strong>3237</strong><span>Pharmacie de garde</span></a></div>
+    </section>
+
+    <section class="urg s4">
+      <h2>Pas en état de conduire</h2>
+      <p>Fatigue intense, malaise, médicament qui endort, choc émotionnel après un incident : ne prenez pas ou ne poursuivez pas votre service. Prévenez le PCC ou votre encadrement. Votre sécurité et celle des voyageurs passent avant tout.</p>
+    </section>
+
+    <section class="urg s3">
+      <h2>Stress, fatigue, question de santé</h2>
+      <p>Laissez votre message à l'infirmière : il est chiffré et confidentiel, elle vous répondra à son retour. Vous pouvez aussi joindre le service prévention ou vos représentants du personnel.</p>
+      <div class="calls"><button class="callbtn" data-go="chat"><strong>Message</strong><span>Écrire à l'infirmière</span></button><button class="callbtn" data-go="contacts"><strong>Contacts</strong><span>Infirmerie, CAPA, CSE</span></button></div>
+    </section>
+
+    <h2 class="sep">Tous les numéros (24h/24)</h2>
+    <div class="calls calls-all"><a class="callbtn" href="tel:15"><strong>15</strong><span>SAMU</span></a><a class="callbtn" href="tel:17"><strong>17</strong><span>Police</span></a><a class="callbtn" href="tel:18"><strong>18</strong><span>Pompiers</span></a><a class="callbtn" href="tel:112"><strong>112</strong><span>Europe</span></a><a class="callbtn" href="sms:114"><strong>114</strong><span>Par SMS (sourds)</span></a><a class="callbtn" href="tel:3114"><strong>3114</strong><span>Suicide</span></a><a class="callbtn" href="tel:119"><strong>119</strong><span>Enfance</span></a><a class="callbtn" href="tel:3919"><strong>3919</strong><span>Violences</span></a></div>
+  </main>
+
+  <!-- VUE CONTACTS (embarquee : disponible hors ligne) -->
+  <main id="view-contacts" hidden>
+    <div class="bar">
+      <button class="back" data-go="home">‹ Accueil</button>
+      <h1>Contacts</h1>
+    </div>
+    <div class="alert"><strong>Incident en ligne :</strong> appelez le PCC, par la radio du véhicule ou par téléphone.</div>
+    <h2>Urgences et exploitation</h2>
+    <div class="cards">
+      <a class="card s1" data-phone="pcc"><span class="ctxt"><small>PCC · Poste de Commandement Centralisé</small><strong data-num></strong><span>Régule le trafic et coordonne les urgences : accident, incident, agression, malaise voyageur.</span></span></a>
+    </div>
+    <h2>Santé et soutien</h2>
+    <div class="cards">
+      <a class="card s1" data-phone="infirmerie"><span class="ctxt"><small>Infirmerie · consultations confidentielles</small><strong data-num></strong><span>Grand Hameau, permanences sur plusieurs sites.</span></span></a>
+      <div class="card s2"><span class="ctxt"><small>Assistance sociale · 4S Prévention</small><strong>129 rue de Paris, Le Havre</strong><span>Dates des permanences affichées sur les sites.</span></span></div>
+      <a class="card s5 capa" data-phone="capa"><span class="ctxt"><small>CAPA · Cellule d'aide et de prévention des addictions</small><strong data-num></strong><span>Une cellule indépendante et confidentielle pour vous accompagner, vous informer et prévenir les addictions : alcool, cannabis et autres drogues, médicaments, jeux, écrans… Vous pouvez l'appeler pour vous-même ou si vous êtes inquiet pour un collègue. Sans jugement, et ce que vous dites reste entre vous et la cellule.</span></span></a>
+      <div class="card s3"><span class="ctxt"><small>Premiers secours</small><strong>SST et défibrillateurs</strong><span>Liste des SST dans les boîtes à pharmacie ; défibrillateur sur chaque site.</span></span></div>
+    </div>
+    <h2>CSE</h2>
+    <div class="cards">
+      <a class="card s4" href="tel:+33235223478"><span class="ctxt"><small>Permanence La Gare</small><strong>02 35 22 34 78</strong></span></a>
+      <a class="card s4" href="tel:+33235223489"><span class="ctxt"><small>Permanence Hôtel de Ville</small><strong>02 35 22 34 89</strong></span></a>
+      <a class="card s4" href="tel:+33235223535"><span class="ctxt"><small>Permanence Grand Hameau</small><strong>02 35 22 35 35</strong></span></a>
+    </div>
+    <h2>Sites d'exploitation</h2>
+    <div class="guides">
+      <a class="guide-btn site" data-phone="site-gh"><span class="g-ico"><i class="pi pi-usine" aria-hidden="true"></i></span><span class="g-txt">Grand Hameau<small data-nopcc>Route de la Chênaie, Octeville-sur-Mer · Siège, PCC, CMT tramway, infirmerie, QSE</small><strong class="site-num" data-num></strong></span></a>
+      <a class="guide-btn site" data-phone="site-toulouzan"><span class="g-ico"><i class="pi pi-bus" aria-hidden="true"></i></span><span class="g-txt">Toulouzan (DT)<small>Rue Marcel Toulouzan, Le Havre · Atelier dépôt bus</small><strong class="site-num" data-num></strong></span></a>
+      <a class="guide-btn site" data-phone="site-gare"><span class="g-ico"><i class="pi pi-train" aria-hidden="true"></i></span><span class="g-txt">La Station (Gare)<small>Cours Lafayette, Le Havre · Agence, local technique</small><strong class="site-num" data-num></strong></span></a>
+      <a class="guide-btn site" data-phone="site-hdv"><span class="g-ico"><i class="pi pi-ville" aria-hidden="true"></i></span><span class="g-txt">La Boutique (Hôtel de Ville)<small>Avenue René Coty, Le Havre · Agence, local technique</small><strong class="site-num" data-num></strong></span></a>
+      <a class="guide-btn site" data-phone="site-funi"><span class="g-ico"><i class="pi pi-funiculaire" aria-hidden="true"></i></span><span class="g-txt">Funiculaire<small>Place Thiers (bas) · Rue Félix Faure (haut) · Local technique</small><strong class="site-num" data-num></strong></span></a>
+      <a class="guide-btn site" data-phone="site-plage"><span class="g-ico"><i class="pi pi-phare" aria-hidden="true"></i></span><span class="g-txt">La Plage<small>Boulevard Clemenceau, Le Havre · Local technique</small><strong class="site-num" data-num></strong></span></a>
+    </div>
+    <p class="hint">Source : livret d'accueil Transdev Le Havre. Les numéros en « XX » restent à renseigner. Disponible sans réseau.</p>
+  </main>
+
+  <!-- VUE TICKETS (signalements Mobirecord) -->
+  <main id="view-tickets" hidden>
+    <div class="bar">
+      <button class="back" data-go="home">‹ Accueil</button>
+      <h1>Mes signalements</h1>
+    </div>
+    <p id="tk-intro" class="tk-intro"></p>
+    <div class="tk-tools">
+      <input id="tk-search" class="searchbar" type="search" placeholder="Rechercher : n°, date, type, nom, véhicule, ligne…" autocomplete="off" aria-label="Rechercher un signalement">
+      <button id="tk-filter-btn" class="ghost tk-filter-btn" aria-expanded="false" aria-controls="tk-filters">Filtres<span id="tk-filter-n" class="tk-filter-n" hidden></span></button>
+    </div>
+    <div id="tk-filters" class="panel tk-filters" hidden>
+      <label>Statut<select id="tk-f-statut"><option value="">Tous</option></select></label>
+      <label>Période<select id="tk-f-periode">
+        <option value="">Toutes les dates</option>
+        <option value="7">7 derniers jours</option>
+        <option value="30">30 derniers jours</option>
+        <option value="90">3 derniers mois</option>
+        <option value="custom">Dates précises…</option>
+      </select></label>
+      <div id="tk-f-dates" class="tk-f-dates" hidden>
+        <label>Du<input id="tk-f-from" type="date"></label>
+        <label>Au<input id="tk-f-to" type="date"></label>
+      </div>
+      <label>Ligne<select id="tk-f-ligne"><option value="">Toutes</option></select></label>
+      <label>Type<select id="tk-f-type"><option value="">Tous</option></select></label>
+      <label class="tk-f-check"><input id="tk-f-unread" type="checkbox"> Non lus seulement</label>
+      <button id="tk-f-reset" class="ghost">Effacer les filtres</button>
+    </div>
+    <div class="tk-legend" aria-hidden="true">
+      <span class="st-wait">Non traité</span><span class="st-run">En cours</span><span class="st-ok">Traité</span><span class="st-ko">Refusé</span><span class="st-off">Non transmis</span>
+    </div>
+    <p id="tk-count" class="tk-count" aria-live="polite"></p>
+    <div id="tk-list" class="tk-list"></div>
+  </main>
+
+  <main id="view-ticket" hidden>
+    <div class="bar">
+      <button class="back" id="tk-back">‹ Signalements</button>
+      <h1 id="tk-title">Signalement</h1>
+    </div>
+    <div id="tk-detail"></div>
+  </main>

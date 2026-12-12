@@ -1,0 +1,91 @@
+/* Conversations chiffrees : liste, fil, vocal, appareils, nouveau message, code. */
+
+/* Chat */
+#chat-thread { display: flex; flex-direction: column; height: 70vh; }
+#chat-thread[hidden] { display: none; }
+#chat-pick[hidden], #seance-player[hidden] { display: none; }
+.msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 0 12px; }
+.msg { max-width: 85%; background: var(--surface); border: 1px solid var(--line); padding: 10px 12px; align-self: flex-start; }
+.msg.mine { align-self: flex-end; background: var(--inverse); color: #fff; border-color: var(--ink); }
+.msg.sys { align-self: stretch; background: var(--warn-soft); border: 1px solid var(--warn); text-align: center; }
+.msg p { margin: 0; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+.msg small { display: block; font-size: 11px; opacity: .7; margin-bottom: 2px; }
+.msg .mini { margin-top: 8px; }
+.chat-form { display: flex; gap: 8px; }
+.chat-form input { flex: 1; font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid var(--line); min-width: 0; }
+.chat-form .primary { width: auto; padding: 12px 18px; }
+.chat-form[hidden], .chat-rec[hidden] { display: none; }
+.chat-mic { flex: none; width: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0; margin: 0; color: var(--ink); }
+/* Enregistrement d'un message vocal */
+.chat-rec { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 2px solid #E00000; background: var(--surface); }
+.chat-rec > span:nth-child(2) { flex: 1; min-width: 0; font-size: 15px; white-space: nowrap; }
+.chat-rec button { flex: none; width: auto; margin: 0; padding: 10px 14px; }
+.rec-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #E00000; animation: rec-blink 1s infinite; }
+@keyframes rec-blink { 50% { opacity: .25; } }
+.msg.voice audio { display: block; width: 100%; max-width: 260px; height: 40px; margin-top: 6px; }
+.voice-lab { display: block; font-size: 13px; font-weight: bold; margin-top: 4px; }
+.chat-call { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 0 0 10px; }
+.chat-call svg { flex: none; }
+/* Hors ligne, chat chiffre, contacts */
+.offline-note { background: #392150; color: #fff; margin: 0; padding: 8px 16px; font-size: 13px; }
+.offline-note[hidden] { display: none; }
+.e2e { font-size: 12px; color: var(--ink); background: var(--surface); border-left: 6px solid #36A5AC; padding: 8px 10px; margin: 0 0 10px; }
+.msg.locked { opacity: .7; font-style: italic; }
+#view-contacts h2, #view-tops h2 { font-size: 16px; margin: 16px 0 8px; }
+#view-contacts div.card, #view-contacts div.guide-btn, #view-contacts a.todo { cursor: default; }
+#view-contacts a.site { color: inherit; text-decoration: none; }
+.site-num { display: block; margin-top: 4px; font-size: 16px; color: var(--red-ink); }
+a.site.todo .site-num { color: var(--muted); font-weight: normal; letter-spacing: .04em; }
+#auth-server-row input { width: 100%; font-family: inherit; font-size: 16px; padding: 14px; border: 1px solid var(--line); margin-bottom: 10px; }
+button:disabled { opacity: .6; cursor: default; }
+/* Chat : quelqu'un ecrit */
+.typing { font-size: 13px; color: var(--muted); font-style: italic; margin: 4px 0 6px; display: flex; align-items: center; gap: 8px; }
+.typing[hidden] { display: none; }
+.dots3 { display: inline-flex; gap: 3px; }
+.dots3 i { width: 6px; height: 6px; background: #E00000; animation: tdot 1.2s infinite ease-in-out; }
+.dots3 i:nth-child(2) { animation-delay: .2s; } .dots3 i:nth-child(3) { animation-delay: .4s; }
+@keyframes tdot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .dots3 i { animation: none; opacity: .8; } }
+/* Messages ephemeres */
+.ttl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; margin-top: 8px; }
+.ttl select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); background: var(--surface); }
+/* Conversations separees : rubriques, objet, disponibilite, suppression */
+.chat-sec { font-size: 15px; margin: 18px 0 8px; }
+.chat-meta { font-size: 13px; margin: 0 0 8px; }
+.conv-av { color: var(--teal-ink); font-weight: bold; }
+.guide-btn.is-open small { color: var(--teal-ink); }
+.conv-btn .conv-exp { color: var(--muted); }
+.cmp .fld { display: block; font-size: 13px; font-weight: bold; margin: 10px 0 4px; }
+.cmp .fld input, .cmp .fld textarea { display: block; width: 100%; margin-top: 4px; font-weight: normal; }
+.msg-del { display: block; margin: 6px 0 0 auto; background: none; border: 0; padding: 2px 0; font: inherit; font-size: 12px; color: inherit; opacity: .75; text-decoration: underline; cursor: pointer; }
+.msg-del:hover { opacity: 1; }
+#view-photos .bigpick { margin-bottom: 8px; }
+/* Appareils (chiffrement multi-appareils) */
+#chat-e2e details { width: 100%; }
+#chat-e2e summary { cursor: pointer; display: flex; gap: 6px; align-items: center; list-style: none; }
+#chat-e2e summary::-webkit-details-marker { display: none; }
+.e2e-more { margin-left: auto; font-weight: normal; text-decoration: underline; }
+details[open] .e2e-more { display: none; }
+.e2e-pts { margin: 8px 0 4px; padding-left: 18px; font-weight: normal; }
+.e2e-pts li { margin: 2px 0; }
+.devs { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.devs li { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); padding: 8px 10px; }
+.devs small { display: block; font-size: 11px; color: var(--muted); }
+/* Nouveau message (staff) : un ou plusieurs destinataires */
+.cmp .hint { margin-top: 0; }
+.cmp-tools { display: flex; gap: 8px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+.cmp-n { font-size: 13px; font-weight: bold; margin-left: auto; }
+.cmp-list { max-height: 300px; overflow-y: auto; border: 1px solid var(--ink); background: var(--surface); }
+.cmp-row { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.cmp-row:not([hidden]) { display: flex; }
+.cmp-row[hidden] { display: none; }
+.cmp-row input { width: 20px; height: 20px; accent-color: #FF0000; flex: none; }
+.cmp-row span { display: flex; flex-direction: column; }
+.cmp-row small { font-size: 12px; color: var(--muted); }
+.cmp-row.off { opacity: .55; cursor: default; }
+.cmp-text, .cmp-subj { display: block; width: 100%; box-sizing: border-box; margin: 12px 0 6px; padding: 10px; border: 1px solid var(--ink); border-radius: 0; font: inherit; resize: vertical; }
+.cmp-act { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+/* Code de messagerie (coffre de la cle de compte) */
+.panel.vault { border-left: 4px solid var(--teal-ink); }
+.panel.vault label { display: block; font-size: 13px; font-weight: bold; margin: 8px 0 0; }
+.panel.vault input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px; border: 1px solid var(--ink); border-radius: 0; font: inherit; }

@@ -1,0 +1,103 @@
+/* Version PC (1024 px et plus) : mise en page centree, messagerie en deux volets. */
+
+/* ===== Version PC (>= 1024 px) : pleine largeur, contenu centre sur 1200 px ===== */
+@media (min-width: 1024px) {
+  body { display: block; background: var(--soft); }
+  .phone { max-width: none; box-shadow: none; --gut: max(32px, calc((100% - 1200px) / 2)); }
+  .topbar { padding: 14px var(--gut); }
+  .logo { height: 36px; }
+  .logo-text { font-size: 20px; }
+  .chip { display: inline; max-width: 260px; font-size: 14px; }
+  .stop-note { padding: 8px var(--gut); font-size: 13px; }
+  .offline-note { padding-left: var(--gut); padding-right: var(--gut); }
+  .notif-panel { right: var(--gut); left: auto; width: 400px; }
+
+  /* Banniere : large et haute, texte plus grand */
+  .carousel { margin: 24px var(--gut) 0; }
+  .slide { min-height: 340px; padding: 36px 40px; }
+  .slide strong { font-size: 34px; }
+  .slide p { font-size: 17px; max-width: 760px; }
+  .slide small { font-size: 13px; }
+  .dots-row { padding: 0 var(--gut); }
+
+  main { padding: 20px var(--gut) 48px; }
+  .bar h1 { font-size: 26px; }
+
+  /* Accueil : 4 boutons sur une ligne */
+  .actions { grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px; }
+  .action { padding: 28px 12px; font-size: 18px; }
+  .action .pi { width: 64px; height: 64px; }
+
+  /* Listes de cartes en grille */
+  .cards, .guides, #guide-list, #ga-list { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .card { min-height: 120px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .tile { min-height: 170px; padding: 20px; }
+  .talk { padding: 28px 32px; }
+  .talk strong { font-size: 24px; }
+
+  /* Lecture confortable : contenus texte et formulaires limites en largeur */
+  .detail, .panel, #view-chat > *, #view-guide > *, #view-urgences > p, .auth-card { max-width: 900px; }
+  #view-urgences .urg { max-width: none; }
+  #view-urgences:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+  #view-urgences > .bar, #view-urgences > p, #view-urgences > h2, #view-urgences > .calls-all { grid-column: 1 / -1; }
+  #view-urgences > p { max-width: none; }
+  .calls-all { grid-template-columns: repeat(8, 1fr); }
+  #view-chat .msgs { min-height: 50vh; }
+  .g-img { max-height: 480px; object-fit: contain; background: var(--surface); }
+}
+@media (min-width: 1024px) {
+  body.auth #view-auth { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  body.auth #view-auth[hidden] { display: none; }
+  body.auth .auth-card { width: 440px; max-width: 440px; margin: 0; box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+}
+/* ===== PC : mise en page centree et coherente =====
+   - pages "liste" : colonne centree de 1200 px
+   - pages "lecture/formulaire" : colonne centree de 820 px (barre de titre comprise) */
+@media (min-width: 1024px) {
+  html { font-size: 17px; }
+  main { width: 100%; max-width: 1264px; margin: 0 auto; padding: 28px 32px 56px; }
+  #view-detail, #view-chat, #view-guide, #view-hydro, #view-seance, #view-create, #view-gedit,
+  #view-hours, #view-stats, #view-videos, #view-photos, #view-tops, #view-editor { max-width: 884px; }
+  .detail, .panel, #view-chat > *, #view-guide > *, #view-urgences > p { max-width: none; }
+  .panel { padding: 24px; }
+  .bar { margin-bottom: 18px; }
+  .hint { text-align: left; }
+  .guides, #guide-list, #ga-list, #chat-pick { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  #view-detail .detail { padding: 32px; font-size: 17px; line-height: 1.6; }
+  #view-guide .g-ph { height: 320px; }
+  #view-guide .grow { margin-top: 16px; }
+  .card { padding: 20px; }
+  .card strong { font-size: 18px; }
+  .card small, .card span { font-size: 14px; }
+  .guide-btn { padding: 16px 18px; font-size: 16px; }
+  .alert { font-size: 15px; }
+  .row { gap: 12px; }
+  .searchbar { font-size: 16px; }
+  /* Banniere et points alignes sur la colonne de 1200 px */
+  .carousel, .dots-row { max-width: 1200px; margin-left: auto; margin-right: auto; }
+  .carousel { margin-top: 28px; }
+  .dots-row { padding: 0; }
+  .phone { --gut: max(32px, calc((100% - 1200px) / 2)); }
+}
+/* Messagerie sur PC : liste a gauche, conversation a droite */
+.chat-side[hidden] { display: none; }
+.conv-btn.is-active { border-color: #FF0000; box-shadow: inset 6px 0 0 #FF0000; }
+.chat-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: var(--muted); padding: 64px 16px; border: 2px dashed var(--line); margin: 0; }
+@media (min-width: 1024px) {
+  #view-chat { max-width: 1264px; }
+  #view-chat:not([hidden]) { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 0 24px; align-items: start; }
+  #view-chat > .bar { grid-column: 1 / -1; }
+  #view-chat > .chat-side { grid-column: 1; grid-row: 2 / span 2; grid-template-columns: 1fr; gap: 8px; position: sticky; top: 140px; max-height: calc(100vh - 160px); overflow-y: auto; padding-right: 4px; }
+  #view-chat > .chat-side .chat-sec:first-child { margin-top: 0; }
+  #view-chat > #chat-e2e, #view-chat > #chat-pick, #view-chat > #chat-thread { grid-column: 2; grid-row: 3; }
+  #view-chat > #chat-e2e { grid-row: 2; }
+  #view-chat > #chat-pick { grid-template-columns: 1fr; }
+  #chat-thread { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); padding: 16px 20px; }
+  #chat-thread[hidden] { display: none; }
+  #chat-thread .chat-call { align-self: flex-start; width: auto; padding: 8px 16px; }
+  #view-chat .msgs { height: calc(100vh - 470px); min-height: 280px; padding: 12px 4px; border-top: 1px solid var(--line); margin-top: 10px; }
+  #view-chat .msg { max-width: 68%; }
+  #view-chat .msg:not(.mine) { background: var(--soft); }
+}
+.chat-side > p { font-size: 14px; color: var(--muted); }

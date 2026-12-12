@@ -1,0 +1,44 @@
+/* Menu Sante : cartes, discussion en tete, likes et podiums. */
+
+/* Sante */
+.card[disabled] { filter: grayscale(.7); opacity: .55; cursor: default; }
+.s5 { background: linear-gradient(135deg, var(--ok), var(--ok-2)); }
+.s6 { background: linear-gradient(135deg, var(--warn), var(--warn-2)); }
+.radios { display: grid; gap: 8px; margin-bottom: 12px; }
+.radio { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); padding: 12px; font-size: 15px; cursor: pointer; }
+.radio input { width: 22px; height: 22px; }
+/* Likes et podiums */
+.player .ghost { color: var(--ink); }
+.ghost.liked { color: var(--red-ink); font-weight: bold; }
+.hcard #hydro-like { margin: 8px auto; font-size: 16px; }
+.tgrid { display: grid; gap: 10px; margin-bottom: 16px; }
+.tcell { background: var(--surface); border: 1px solid var(--line); padding: 12px; display: flex; gap: 12px; align-items: center; }
+.tmedal { font-size: 28px; flex: none; }
+.tcell video, .tcell img { width: 110px; height: 70px; object-fit: cover; background: var(--inverse); flex: none; }
+.tmeta { font-size: 13px; font-weight: bold; }
+/* Sante : la discussion en tete, separee du reste */
+.talk { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; font-family: inherit; cursor: pointer;
+  background: #E00000; color: #fff; border: 0; padding: 20px 16px; margin-bottom: 6px; }
+.talk > .pi { width: 52px; height: 52px; }
+.talk .ctxt { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.talk small { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+.talk strong { font-size: 20px; }
+.talk span span, .talk .ctxt > span { font-size: 14px; }
+.talk .chev { font-size: 32px; font-weight: bold; }
+h2.sep { border-top: 2px solid var(--ink); padding-top: 16px; margin: 20px 0 12px; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; }
+/* Menu Sante : grandes tuiles colorees (pictogramme + titre), sur le fond du theme (clair ou sombre) */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.tile { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 12px; min-height: 140px;
+  padding: 14px; border: 0; color: #fff; text-align: left; font-family: inherit; cursor: pointer; }
+.tile .pi { width: 44px; height: 44px; }
+.ttxt { display: flex; flex-direction: column; gap: 4px; }
+.ttxt strong { font-size: 16px; }
+.ttxt small { font-size: 12px; }
+.t-red { background: #E00000; } .t-blue { background: #0077A3; } .t-violet { background: #392150; }
+.t-teal { background: #1F7A82; } .t-bordeaux { background: #920024; }
+.t-white { background: #fff; color: #E00000; border: 1px solid var(--line); } .t-white small { color: #1E1E1E; }
+.tile:focus-visible, .sante-tiles .talk:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.sante-tiles .talk { background: #fff; color: #1E1E1E; margin: 0; border: 1px solid var(--line); }
+.sante-tiles .talk small { color: #595959; }
+.talk-pi { width: 44px; height: 44px; color: #E00000; }
+.talk-ico { width: 52px; height: 52px; flex: none; display: block; }

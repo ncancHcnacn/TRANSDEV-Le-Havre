@@ -1,0 +1,21 @@
+{
+  "name": "mon-espace-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Coque Capacitor : embarque ../static dans une app Android / iOS.",
+  "scripts": {
+    "web": "rm -rf www && cp -r ../static www && rm -f www/sw.js",
+    "sync": "npm run web && cap sync",
+    "assets": "npx --yes @capacitor/assets@4.0.0 generate --iconBackgroundColor '#FFFFFF' --splashBackgroundColor '#F3F3F3'",
+    "open:android": "cap open android",
+    "open:ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.1",
+    "@capacitor/core": "9.1.1",
+    "@capacitor/ios": "9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.1"
+  }
+}

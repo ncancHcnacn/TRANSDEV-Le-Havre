@@ -1,0 +1,20 @@
+# Compilation Rust
+target/
+
+# Donnees d'execution et sauvegardes de la base (donnees reelles)
+data/
+backups/
+
+# Config locale (IP, mots de passe) : voir .env.example
+.env
+
+# Captures des tests navigateur
+tests/ui/*.png
+
+# Journaux et fichiers systeme
+*.log
+.DS_Store
+Thumbs.db
+
+# Documents fournis par les organisateurs (sujet, exports, videos) : hors depot
+ressources/

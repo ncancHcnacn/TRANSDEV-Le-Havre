@@ -1,0 +1,13 @@
+{
+  "appId": "fr.hackathon.monespace",
+  "appName": "Mon Espace",
+  "webDir": "www",
+  "backgroundColor": "#F3F3F3",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

@@ -1,0 +1,28 @@
+/* Cartes (couleur en contour), textes, logo, boutons et en-tete fixe. */
+
+/* Cartes : fond blanc, couleur uniquement en contour (et sur titre/picto).
+   La banniere, les boutons d'accueil et "Parler a un professionnel" gardent l'aplat. */
+.card.s1, .card.s2, .card.s3, .card.s4, .card.s5, .card.s6 { background: var(--surface); color: var(--ink); border: 3px solid var(--c); }
+.card.s1 { --c: #E00000; } .card.s2 { --c: #0077A3; } .card.s3 { --c: #392150; }
+.card.s4 { --c: #920024; } .card.s5 { --c: var(--ok); } .card.s6 { --c: var(--warn); }
+.card.s1 strong, .card.s2 strong, .card.s3 strong, .card.s4 strong, .card.s5 strong, .card.s6 strong { color: var(--c); }
+.card small { color: var(--muted); }
+.card[disabled] { filter: grayscale(1); opacity: .6; }
+/* Textes en noir par defaut : la couleur reste sur les contours et les aplats */
+.card.s1 strong, .card.s2 strong, .card.s3 strong, .card.s4 strong, .card.s5 strong, .card.s6 strong { color: var(--ink); }
+/* Logo + titre : retour a l'accueil */
+.home-link { display: flex; align-items: center; gap: 10px; background: none; border: 0; color: inherit; font: inherit; padding: 0; cursor: pointer; min-width: 0; text-align: left; }
+/* Boutons du header : sans fond, contour blanc */
+.topbar .logout { background: transparent; border: 2px solid #fff; color: #fff; }
+.topbar .logout:hover, .topbar .logout:focus-visible { background: rgba(255,255,255,.15); }
+.topbar .notif-count { top: -8px; right: -8px; }
+.logout[hidden], .notif-btn[hidden] { display: none; }
+/* Hauteur = ecran reellement visible (barre d'adresse mobile deduite) :
+   pas de defilement si le contenu tient. */
+.phone { min-height: 100vh; min-height: 100dvh; }
+html, body { margin: 0; }
+@media (max-width: 480px) { .player { min-height: 100dvh; } }
+/* En-tete fixe (logo, boutons, rappel "a l'arret") */
+.masthead { position: sticky; top: 0; z-index: 60; }
+.masthead .notif-panel { top: 100%; }
+html { scroll-padding-top: 110px; }

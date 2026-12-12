@@ -1,0 +1,283 @@
+<!-- Administration (staff) : actus, videos, guides, objectifs, statistiques, signalements, messagerie, comptes, popups, suggestions, themes, photos.
+     Insere dans index.html au demarrage par js/boot.js. -->
+  <!-- VUE ADMIN -->
+  <main id="view-admin" hidden>
+    <div class="bar">
+      <button class="back" data-go="home">‹ Accueil</button>
+      <h1>Administration</h1>
+    </div>
+    <nav class="set-tabs" data-staff hidden aria-label="Paramètres et administration"><button type="button" data-go="account">Paramètres</button><button type="button" data-go="admin">Administration</button></nav>
+    <div class="cards">
+      <button class="card s1" data-go="editor"><span class="ctxt"><small>Bannières et articles</small><strong><i class="pi pi-hashtag" aria-hidden="true"></i>Actus</strong><span>Créer, épingler, supprimer.</span></span></button>
+      <button class="card s2" data-go="videos"><span class="ctxt"><small>Démos d'exercices</small><strong><i class="pi pi-oeil" aria-hidden="true"></i>Vidéos</strong><span>Ajouter, voir, supprimer.</span></span></button>
+      <button class="card s3" data-go="gadmin"><span class="ctxt"><small>Manuel conducteur</small><strong><i class="pi pi-manuel" aria-hidden="true"></i>Guides</strong><span>Texte et/ou vidéo, catégorie, quiz.</span></span></button>
+      <button class="card s6" data-go="goadmin"><span class="ctxt"><small>Défis collectifs</small><strong>Objectifs</strong><span>Ex. 5000 min de radio en 30 jours.</span></span></button>
+      <button class="card s5" data-go="stats"><span class="ctxt"><small>Usage anonyme</small><strong>Statistiques</strong><span>Affichages et clics des bannières, pages, guides…</span></span></button>
+      <button class="card s1" data-go="tadmin"><span class="ctxt"><small>Mobirecord</small><strong><i class="pi pi-ticket" aria-hidden="true"></i>Signalements</strong><span>Importer l'export, suivi des agents notifié.</span></span></button>
+      <button class="card s2" data-go="chatadmin"><span class="ctxt"><small>Interlocuteurs des conducteurs</small><strong><i class="pi pi-bulle" aria-hidden="true"></i>Messagerie</strong><span>Choisir les comptes joignables.</span></span></button>
+      <button class="card s3" data-go="uadmin"><span class="ctxt"><small>Agents et staff</small><strong><i class="pi pi-cadenas" aria-hidden="true"></i>Comptes</strong><span>Voir et supprimer des comptes.</span></span></button>
+      <button class="card s5" data-go="padmin"><span class="ctxt"><small>Message affiché une seule fois</small><strong><i class="pi pi-cloche" aria-hidden="true"></i>Popups</strong><span>À tout le monde ou à une seule personne.</span></span></button>
+      <button class="card s6" data-go="sadmin"><span class="ctxt"><small>Boîte anonyme</small><strong><i class="pi pi-ampoule" aria-hidden="true"></i>Suggestions</strong><span>Lire et classer les idées reçues.</span></span></button>
+      <button class="card s2" data-go="campaigns"><span class="ctxt"><small>Noël, Octobre rose, Novembre bleu…</small><strong><i class="pi pi-calendrier" aria-hidden="true"></i>Thèmes photo</strong><span>Photos et vidéos de saison, couleur des actus.</span></span></button>
+      <button class="card s4" data-go="photos"><span class="ctxt"><small>Rappels hydratation</small><strong><i class="pi pi-smiley" aria-hidden="true"></i>Photos boisson</strong><span>Ajouter et retirer.</span></span></button>
+    </div>
+  </main>
+
+  <!-- VUE EDITEUR (reserve) : code puis menu -->
+  <main id="view-editor" hidden>
+    <div class="bar">
+      <button class="back" data-go="admin">‹ Admin</button>
+      <h1>Actus</h1>
+    </div>
+    <section class="panel">
+      <div class="menu2">
+        <button id="go-create" class="primary">Créer une bannière</button>
+      </div>
+      <h2>Gérer les actus</h2>
+      <div id="manage-list"></div>
+      <div class="row"><button id="f-reset" class="ghost">Réinitialiser</button></div>
+    </section>
+  </main>
+
+  <!-- VUE CREATION -->
+  <main id="view-create" hidden>
+    <div class="bar">
+      <button class="back" data-go="editor">‹ Création</button>
+      <h1 id="f-heading">Nouvelle bannière</h1>
+    </div>
+    <section id="editor" class="panel">
+      <label class="fld">Catégorie (rubrique et couleur de l'actu)<select id="f-tag"></select></label>
+      <input id="f-title" placeholder="Titre" maxlength="80">
+      <textarea id="f-text" placeholder="Texte court (bannière)" maxlength="140"></textarea>
+      <textarea id="f-detail" placeholder="Contenu détaillé (page info)"></textarea>
+      <label class="imgpick">Ajouter une image<input type="file" id="f-img" accept="image/*" hidden></label>
+      <div class="throw"><img id="f-thumb" alt="" hidden><button id="f-img-clear" class="ghost" hidden>Retirer</button></div>
+      <label class="check"><input type="checkbox" id="f-pinned" checked> Épingler dans la bannière</label>
+      <fieldset class="fq">
+        <legend>Sondage ou questionnaire anonyme <small>(facultatif)</small></legend>
+        <p class="hint">Les réponses sont anonymes : on sait seulement combien de personnes ont répondu. Modifier les questions efface les réponses déjà reçues.</p>
+        <div id="fq-list"></div>
+        <div class="row"><button id="fq-add-one" class="ghost" type="button">+ Question à choix</button><button id="fq-add-text" class="ghost" type="button">+ Réponse libre</button></div>
+      </fieldset>
+      <div class="pv"><small>Aperçu</small><div id="pv-slide" class="slide s1"><small id="pv-tag"></small><strong id="pv-title"></strong><p id="pv-text"></p></div><p id="pv-frame" class="hint pv-frame" hidden>Faites glisser l'aperçu pour choisir la partie de la photo visible. <button id="pv-center" class="mini" type="button">Recentrer</button></p></div>
+      <div class="row"><button id="f-save" class="primary">Publier</button><button id="f-cancel" class="ghost" hidden>Annuler</button></div>
+      <p class="err" id="f-err" role="alert"></p>
+    </section>
+  </main>
+
+  <!-- VUE VIDEOS EXERCICES -->
+  <main id="view-videos" hidden>
+    <div class="bar">
+      <button class="back" data-go="admin">‹ Admin</button>
+      <h1>Vidéos</h1>
+    </div>
+    <section class="panel">
+      <p>Avec plusieurs vidéos pour un exercice, une est tirée au hasard à chaque séance.</p>
+      <label class="fld th-pick">Thème des prochains envois<select id="v-theme"></select></label>
+      <div id="video-groups"></div>
+    </section>
+  </main>
+
+  <!-- VUE ADMIN GUIDES -->
+  <main id="view-gadmin" hidden>
+    <div class="bar">
+      <button class="back" data-go="admin">‹ Admin</button>
+      <h1>Guides</h1>
+    </div>
+    <section class="panel">
+      <div class="menu2"><button id="ga-new" class="primary">Créer un guide</button></div>
+      <div id="ga-list" class="guides"></div>
+      <div class="row"><button id="ga-reset" class="ghost">Réinitialiser</button></div>
+    </section>
+  </main>
+
+  <!-- VUE EDITION D'UN GUIDE -->
+  <main id="view-gedit" hidden>
+    <div class="bar">
+      <button class="back" data-go="gadmin">‹ Guides</button>
+      <h1 id="ge-heading">Nouveau guide</h1>
+    </div>
+    <section class="panel">
+      <input id="ge-name" placeholder="Nom du guide (ex. Rampe UFR)" maxlength="60">
+      <h2>Pictogramme</h2>
+      <div id="ge-icons" class="picto-pick"></div>
+      <h2>Catégorie</h2>
+      <div class="radios">
+        <label class="radio"><input type="radio" name="ge-cat" value="technique" checked><span>Technique</span></label>
+        <label class="radio"><input type="radio" name="ge-cat" value="pratique"><span>Bonnes pratiques</span></label>
+        <label class="radio"><input type="radio" name="ge-cat" value="admin"><span>Administratif</span></label>
+      </div>
+      <h2>Versions</h2>
+      <p class="hint">Cochez une ou les deux : avec les deux, le conducteur choisit au début entre la vidéo et le texte.</p>
+      <div class="radios">
+        <label class="radio"><input type="checkbox" id="ge-has-steps" checked><span>Version texte : pas-à-pas (image + instruction)</span></label>
+        <label class="radio"><input type="checkbox" id="ge-has-video"><span>Version vidéo</span></label>
+      </div>
+      <div id="ge-steps-box">
+        <div id="ge-steps"></div>
+        <button id="ge-add-step" class="ghost">Ajouter une étape</button>
+      </div>
+      <div id="ge-video-box" hidden>
+        <label class="imgpick" id="ge-video-pick"><span>Choisir la vidéo (500 Mo max, compressée automatiquement)</span><input type="file" id="ge-video" accept="video/mp4,video/webm,video/quicktime" hidden></label>
+        <progress id="ge-prog" max="1" value="0" hidden></progress>
+        <video id="ge-video-pv" class="g-video" controls playsinline preload="metadata" hidden></video>
+        <textarea id="ge-text" placeholder="Description (facultatif)" maxlength="1000"></textarea>
+      </div>
+      <h2>Quiz</h2>
+      <p class="hint">Facultatif, 10 questions maximum. Cochez la bonne réponse de chaque question.</p>
+      <div id="ge-quiz"></div>
+      <button id="ge-add-q" class="ghost">Ajouter une question</button>
+      <div class="row"><button id="ge-save" class="primary">Publier</button><button id="ge-del" class="ghost danger" hidden>Supprimer</button></div>
+      <p class="err" id="ge-err" role="alert"></p>
+    </section>
+  </main>
+
+  <!-- VUE OBJECTIFS (staff) -->
+  <main id="view-goadmin" hidden>
+    <div class="bar">
+      <button class="back" data-go="admin">‹ Admin</button>
+      <h1>Objectifs d'équipe</h1>
+    </div>
+    <section class="panel">
+      <h2 id="go-heading">Nouvel objectif</h2>
+      <input id="go-title" placeholder="Intitulé (ex. 5000 minutes de radio ensemble)" maxlength="80">
+      <label class="lbl">Ce qui est compté
+        <select id="go-metric">
+          <option value="radio_min">Minutes de radio écoutées</option>
+          <option value="seance_done">Séances d'éveil terminées</option>
+          <option value="hydro_drank">« J'ai bu » (rappels hydratation)</option>
+          <option value="guide_done">Guides du manuel terminés</option>
+          <option value="quiz_done">Bilans « Comment ça va ? » faits</option>
+          <option value="breath_done">Exercices de respiration terminés</option>
+        </select></label>
+      <div class="go-row">
+        <label class="lbl">Objectif<input id="go-target" type="number" min="1" step="1" value="5000"></label>
+        <label class="lbl">Début<input id="go-start" type="date"></label>
+        <label class="lbl">Durée (jours)<input id="go-days" type="number" min="1" max="366" value="30"></label>
+      </div>
+      <div class="row"><button id="go-save" class="primary">Publier</button><button id="go-cancel" class="ghost" hidden>Annuler</button></div>
+      <p class="err" id="go-err" role="alert"></p>
+    </section>
+    <section class="panel">
+      <h2>Objectifs publiés</h2>
+      <div id="go-list" class="goals"></div>
+    </section>
+  </main>
+
+  <!-- VUE STATISTIQUES (staff) -->
+  <main id="view-stats" hidden>
+    <div class="bar">
+      <button class="back" data-go="admin">‹ Admin</button>
+      <h1>Statistiques</h1>
+    </div>
+    <p class="hint">Données anonymes, comptées par jour.</p>
+    <div class="row"><select id="st-period" aria-label="Période"><option value="1">Aujourd'hui</option><option value="7" selected>7 derniers jours</option><option value="30">30 derniers jours</option><option value="0">Depuis le début</option></select></div>
+    <div id="st-body"></div>
+  </main>
+
+  <!-- VUE IMPORT TICKETS (staff) -->
+  <main id="view-tadmin" hidden>
+    <div class="bar">
+      <button class="back" data-go="admin">‹ Admin</button>
+      <h1>Signalements</h1>
+    </div>
+    <section class="panel">
+      <h2>Importer l'export Mobirecord</h2>
+      <p>Dans Mobirecord, exportez les déclarations au format CSV puis choisissez le fichier ici. Les nouveaux signalements sont ajoutés, les existants mis à jour (statut, modification) ; chaque agent concerné reçoit une notification et retrouve ses signalements dans « Tickets ».</p>
+      <label class="imgpick bigpick">Choisir l'export CSV<input type="file" id="ti-file" accept=".csv,text/csv" hidden></label>
+      <p id="ti-result" role="status"></p>
+      <p class="hint">Confidentialité : une fois importés, les signalements ne sont consultables que par les agents concernés (agent ou déclarant), pas par l'administration.</p>
+    </section>
+  </main>
+
+  <main id="view-chatadmin" hidden>
+    <div class="bar">
+      <button class="back" data-go="admin">‹ Admin</button>
+      <h1>Messagerie</h1>
+    </div>
+    <section class="panel">
+      <h2>Comptes joignables par les conducteurs</h2>
+      <p>Cochez les comptes que les conducteurs peuvent contacter. Un compte décoché n'apparaît plus dans « Parler à un professionnel » ; ses conversations existantes restent lisibles par lui.</p>
+      <div id="ca-list" class="ca-list"></div>
+      <p class="err" id="ca-err" role="alert"></p>
+    </section>
+  </main>
+
+  <!-- VUE MESSAGERIE (staff) : comptes joignables -->
+  <main id="view-uadmin" hidden>
+    <div class="bar">
+      <button class="back" data-go="admin">‹ Admin</button>
+      <h1>Comptes</h1>
+    </div>
+    <p class="hint">Supprimer un compte efface définitivement ses conversations, ses messages et ses sessions. Le dernier compte d'administration ne peut pas être supprimé.</p>
+    <input id="ua-search" class="searchbar" type="search" placeholder="Rechercher : nom, matricule…" autocomplete="off" aria-label="Rechercher un compte">
+    <p class="err" id="ua-err" role="alert"></p>
+    <div id="ua-list" class="ca-list"></div>
+  </main>
+
+  <!-- VUE POPUPS (staff) -->
+  <main id="view-padmin" hidden>
+    <div class="bar">
+      <button class="back" data-go="admin">‹ Admin</button>
+      <h1>Popups</h1>
+    </div>
+    <section class="panel">
+      <h2>Nouvelle popup</h2>
+      <p class="hint">Affichée une seule fois à chaque destinataire, en bas de l'écran, à sa prochaine ouverture de l'appli.</p>
+      <input id="pa-title" placeholder="Titre (ex. Nouveau sondage)" maxlength="80">
+      <textarea id="pa-text" placeholder="Message" maxlength="500"></textarea>
+      <label class="lbl">Destinataire
+        <select id="pa-target"><option value="">Tout le monde</option></select></label>
+      <label class="lbl">Bouton vers une actu (facultatif)
+        <select id="pa-news"><option value="">Aucun</option></select></label>
+      <div class="row"><button id="pa-save" class="primary">Publier</button><button id="pa-preview" class="ghost">Aperçu</button></div>
+      <p class="err" id="pa-err" role="alert"></p>
+    </section>
+    <section class="panel">
+      <h2>Publiées</h2>
+      <div id="pa-list"></div>
+    </section>
+  </main>
+
+  <!-- VUE SUGGESTIONS (staff) -->
+  <main id="view-sadmin" hidden>
+    <div class="bar">
+      <button class="back" data-go="admin">‹ Admin</button>
+      <h1>Suggestions</h1>
+    </div>
+    <p class="hint">Déposées anonymement : ni nom, ni heure, seulement le jour.</p>
+    <p class="err" id="sa-err" role="alert"></p>
+    <div id="sa-list" class="sa-list"></div>
+  </main>
+
+  <!-- VUE MODERATION PHOTOS -->
+  <main id="view-campaigns" hidden>
+    <div class="bar">
+      <button class="back" data-go="admin">‹ Admin</button>
+      <h1>Thèmes photo</h1>
+    </div>
+    <section class="panel acc-form">
+      <h2 id="cp-heading">Nouveau thème</h2>
+      <p class="hint">Les photos des rappels et les vidéos d'exercices envoyées pour un thème ne s'affichent que pendant sa période. Une fois le thème terminé, téléchargez-les : elles sont supprimées du serveur <span id="cp-grace">14</span> jours après la fin.</p>
+      <div id="cp-presets" class="cp-presets" aria-label="Thèmes proposés"></div>
+      <label>Nom<input id="cp-name" maxlength="40" placeholder="Ex. : Noël" autocomplete="off"></label>
+      <label>Couleur<input id="cp-color" type="color" value="#0077A3"></label>
+      <div class="cp-dates"><label>Du<input id="cp-start" type="date"></label><label>Au (inclus)<input id="cp-end" type="date"></label></div>
+      <p class="err" id="cp-err" role="alert"></p>
+      <div class="row"><button id="cp-save" class="primary">Créer le thème</button><button id="cp-cancel" class="ghost" hidden>Annuler</button></div>
+    </section>
+    <div id="cp-list" class="cp-list"></div>
+  </main>
+
+  <main id="view-photos" hidden>
+    <div class="bar">
+      <button class="back" data-go="admin">‹ Admin</button>
+      <h1>Photos des rappels</h1>
+    </div>
+    <p id="ph-now" class="th-now"></p>
+    <label class="fld th-pick">Thème des prochains envois<select id="ph-theme"></select></label>
+    <label class="imgpick bigpick">Ajouter une photo aux rappels<input type="file" id="photo-add" accept="image/*" hidden></label>
+    <p id="photo-status"></p>
+    <p id="photo-count"></p>
+    <div id="photo-grid" class="pgrid"></div>
+  </main>

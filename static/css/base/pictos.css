@@ -1,0 +1,54 @@
+/* Pictogrammes officiels (masque colore par currentColor). */
+
+/* Pictogrammes officiels : masque colore par currentColor */
+.pi { display: inline-block; flex: none; width: 1.25em; height: 1.25em; vertical-align: -0.28em; background-color: currentColor;
+  -webkit-mask: var(--pi) center / contain no-repeat; mask: var(--pi) center / contain no-repeat; }
+.pi-admin { --pi: url("../../img/picto/admin.png"); }
+.pi-ampoule { --pi: url("../../img/picto/ampoule.png"); }
+.pi-boussole { --pi: url("../../img/picto/boussole.png"); }
+.pi-bulle { --pi: url("../../img/picto/bulle.png"); }
+.pi-bus { --pi: url("../../img/picto/bus.png"); }
+.pi-bus-articule { --pi: url("../../img/picto/bus-articule.png"); }
+.pi-bus-elec { --pi: url("../../img/picto/bus-elec.png"); }
+.pi-cadenas { --pi: url("../../img/picto/cadenas.png"); }
+.pi-calendrier { --pi: url("../../img/picto/calendrier.png"); }
+.pi-chrono { --pi: url("../../img/picto/chrono.png"); }
+.pi-cible { --pi: url("../../img/picto/cible.png"); }
+.pi-contacts { --pi: url("../../img/picto/contacts.png"); }
+.pi-envoi { --pi: url("../../img/picto/envoi.png"); }
+.pi-fauteuil { --pi: url("../../img/picto/fauteuil.png"); }
+.pi-feuille { --pi: url("../../img/picto/feuille.png"); }
+.pi-funiculaire { --pi: url("../../img/picto/funiculaire.png"); }
+.pi-hashtag { --pi: url("../../img/picto/hashtag.png"); }
+.pi-lieu { --pi: url("../../img/picto/lieu.png"); }
+.pi-loupe { --pi: url("../../img/picto/loupe.png"); }
+.pi-lune { --pi: url("../../img/picto/lune.png"); }
+.pi-manuel { --pi: url("../../img/picto/manuel.png"); }
+.pi-medical { --pi: url("../../img/picto/medical.png"); }
+.pi-musique { --pi: url("../../img/picto/musique.png"); }
+.pi-nuage { --pi: url("../../img/picto/nuage.png"); }
+.pi-oeil { --pi: url("../../img/picto/oeil.png"); }
+.pi-ordinateur { --pi: url("../../img/picto/ordinateur.png"); }
+.pi-parking { --pi: url("../../img/picto/parking.png"); }
+.pi-phare { --pi: url("../../img/picto/phare.png"); }
+.pi-pmr { --pi: url("../../img/picto/pmr.png"); }
+.pi-prise { --pi: url("../../img/picto/prise.png"); }
+.pi-sante { --pi: url("../../img/picto/sante.png"); }
+.pi-smiley { --pi: url("../../img/picto/smiley.png"); }
+.pi-soleil { --pi: url("../../img/picto/soleil.png"); }
+.pi-sortie { --pi: url("../../img/picto/sortie.png"); }
+.pi-tad { --pi: url("../../img/picto/tad.png"); }
+.pi-ticket { --pi: url("../../img/picto/ticket.png"); }
+.pi-train { --pi: url("../../img/picto/train.png"); }
+.pi-tram { --pi: url("../../img/picto/tram.png"); }
+.pi-trottinette { --pi: url("../../img/picto/trottinette.png"); }
+.pi-usine { --pi: url("../../img/picto/usine.png"); }
+.pi-velo { --pi: url("../../img/picto/velo.png"); }
+.pi-ville { --pi: url("../../img/picto/ville.png"); }
+.pi-voiture { --pi: url("../../img/picto/voiture.png"); }
+.pi-wifi { --pi: url("../../img/picto/wifi.png"); }
+.action .pi { width: 52px; height: 52px; }
+.g-ico .pi { width: 34px; height: 34px; }
+.card strong .pi, .bar h1 .pi, h2 .pi { margin-right: 6px; }
+.logout .pi { width: 22px; height: 22px; vertical-align: middle; }
+.pi-lg { width: 72px; height: 72px; }
